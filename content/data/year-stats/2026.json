@@ -1,8 +1,8 @@
 {
   "year": "2026",
-  "newTitleCount": 107,
-  "viewingCount": 182,
-  "titleCount": 177,
+  "newTitleCount": 108,
+  "viewingCount": 183,
+  "titleCount": 178,
   "mediaDistribution": [
     {
       "name": "Blu-ray",
@@ -10,7 +10,7 @@
     },
     {
       "name": "4k UHD Blu-ray",
-      "count": 38
+      "count": 39
     },
     {
       "name": "iTunes",
@@ -86,7 +86,7 @@
     },
     {
       "name": "1990s",
-      "count": 24
+      "count": 25
     },
     {
       "name": "2000s",
@@ -238,6 +238,37 @@
       ]
     },
     {
+      "name": "Terry Gilliam",
+      "count": 3,
+      "slug": null,
+      "viewings": [
+        {
+          "title": "Brazil",
+          "releaseYear": "1985",
+          "reviewSlug": "brazil-1985",
+          "date": "2026-08-08",
+          "medium": "Blu-ray",
+          "venue": null
+        },
+        {
+          "title": "Time Bandits",
+          "releaseYear": "1981",
+          "reviewSlug": "time-bandits-1981",
+          "date": "2026-08-24",
+          "medium": "Blu-ray",
+          "venue": null
+        },
+        {
+          "title": "12 Monkeys",
+          "releaseYear": "1995",
+          "reviewSlug": "12-monkeys-1995",
+          "date": "2026-11-24",
+          "medium": "4k UHD Blu-ray",
+          "venue": null
+        }
+      ]
+    },
+    {
       "name": "Roman Polanski",
       "count": 2,
       "slug": "roman-polanski",
@@ -371,29 +402,6 @@
           "reviewSlug": "in-the-earth-2021",
           "date": "2026-08-25",
           "medium": "Fandango",
-          "venue": null
-        }
-      ]
-    },
-    {
-      "name": "Sam Raimi",
-      "count": 2,
-      "slug": null,
-      "viewings": [
-        {
-          "title": "Army of Darkness",
-          "releaseYear": "1992",
-          "reviewSlug": null,
-          "date": "2026-03-12",
-          "medium": "4k UHD Blu-ray",
-          "venue": null
-        },
-        {
-          "title": "Evil Dead II",
-          "releaseYear": "1987",
-          "reviewSlug": "evil-dead-ii-1987",
-          "date": "2026-05-07",
-          "medium": "4k UHD Blu-ray",
           "venue": null
         }
       ]
@@ -1223,5 +1231,5 @@
       ]
     }
   ],
-  "reviewCount": 169
+  "reviewCount": 170
 }
