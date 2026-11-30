@@ -1,12 +1,12 @@
 {
   "year": "2026",
   "newTitleCount": 108,
-  "viewingCount": 185,
-  "titleCount": 180,
+  "viewingCount": 186,
+  "titleCount": 181,
   "mediaDistribution": [
     {
       "name": "Blu-ray",
-      "count": 91
+      "count": 92
     },
     {
       "name": "4k UHD Blu-ray",
@@ -82,7 +82,7 @@
     },
     {
       "name": "1980s",
-      "count": 42
+      "count": 43
     },
     {
       "name": "1990s",
@@ -145,6 +145,45 @@
   ],
   "mostWatchedDirectors": [
     {
+      "name": "Lucio Fulci",
+      "count": 4,
+      "slug": "lucio-fulci",
+      "viewings": [
+        {
+          "title": "Aenigma",
+          "releaseYear": "1987",
+          "reviewSlug": "aenigma-1987",
+          "date": "2026-05-05",
+          "medium": "Blu-ray",
+          "venue": null
+        },
+        {
+          "title": "Conquest",
+          "releaseYear": "1983",
+          "reviewSlug": "conquest-1983",
+          "date": "2026-08-12",
+          "medium": "Blu-ray",
+          "venue": null
+        },
+        {
+          "title": "Murder-Rock: Dancing Death",
+          "releaseYear": "1984",
+          "reviewSlug": "murder-rock-dancing-death-1984",
+          "date": "2026-10-08",
+          "medium": "4k UHD Blu-ray",
+          "venue": null
+        },
+        {
+          "title": "Zombie 3",
+          "releaseYear": "1988",
+          "reviewSlug": "zombie-3-1988",
+          "date": "2026-11-28",
+          "medium": "Blu-ray",
+          "venue": null
+        }
+      ]
+    },
+    {
       "name": "David Cronenberg",
       "count": 3,
       "slug": "david-cronenberg",
@@ -171,37 +210,6 @@
           "reviewSlug": "the-fly-1986",
           "date": "2026-06-01",
           "medium": "Blu-ray",
-          "venue": null
-        }
-      ]
-    },
-    {
-      "name": "Lucio Fulci",
-      "count": 3,
-      "slug": "lucio-fulci",
-      "viewings": [
-        {
-          "title": "Aenigma",
-          "releaseYear": "1987",
-          "reviewSlug": "aenigma-1987",
-          "date": "2026-05-05",
-          "medium": "Blu-ray",
-          "venue": null
-        },
-        {
-          "title": "Conquest",
-          "releaseYear": "1983",
-          "reviewSlug": "conquest-1983",
-          "date": "2026-08-12",
-          "medium": "Blu-ray",
-          "venue": null
-        },
-        {
-          "title": "Murder-Rock: Dancing Death",
-          "releaseYear": "1984",
-          "reviewSlug": "murder-rock-dancing-death-1984",
-          "date": "2026-10-08",
-          "medium": "4k UHD Blu-ray",
           "venue": null
         }
       ]
@@ -1038,6 +1046,37 @@
       ]
     },
     {
+      "name": "Lucio Fulci",
+      "count": 3,
+      "slug": "lucio-fulci",
+      "viewings": [
+        {
+          "title": "Aenigma",
+          "releaseYear": "1987",
+          "reviewSlug": "aenigma-1987",
+          "date": "2026-05-05",
+          "medium": "Blu-ray",
+          "venue": null
+        },
+        {
+          "title": "Murder-Rock: Dancing Death",
+          "releaseYear": "1984",
+          "reviewSlug": "murder-rock-dancing-death-1984",
+          "date": "2026-10-08",
+          "medium": "4k UHD Blu-ray",
+          "venue": null
+        },
+        {
+          "title": "Zombie 3",
+          "releaseYear": "1988",
+          "reviewSlug": "zombie-3-1988",
+          "date": "2026-11-28",
+          "medium": "Blu-ray",
+          "venue": null
+        }
+      ]
+    },
+    {
       "name": "Milton Subotsky",
       "count": 3,
       "slug": null,
@@ -1206,30 +1245,7 @@
           "venue": null
         }
       ]
-    },
-    {
-      "name": "David Cronenberg",
-      "count": 2,
-      "slug": "david-cronenberg",
-      "viewings": [
-        {
-          "title": "Naked Lunch",
-          "releaseYear": "1991",
-          "reviewSlug": "naked-lunch-1991",
-          "date": "2026-01-24",
-          "medium": "4k UHD Blu-ray",
-          "venue": null
-        },
-        {
-          "title": "The Fly",
-          "releaseYear": "1986",
-          "reviewSlug": "the-fly-1986",
-          "date": "2026-06-01",
-          "medium": "Blu-ray",
-          "venue": null
-        }
-      ]
     }
   ],
-  "reviewCount": 172
+  "reviewCount": 173
 }
