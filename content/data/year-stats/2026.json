@@ -1,12 +1,12 @@
 {
   "year": "2026",
   "newTitleCount": 109,
-  "viewingCount": 188,
-  "titleCount": 183,
+  "viewingCount": 189,
+  "titleCount": 184,
   "mediaDistribution": [
     {
       "name": "Blu-ray",
-      "count": 93
+      "count": 94
     },
     {
       "name": "4k UHD Blu-ray",
@@ -74,7 +74,7 @@
     },
     {
       "name": "1960s",
-      "count": 25
+      "count": 26
     },
     {
       "name": "1970s",
@@ -418,7 +418,7 @@
   "mostWatchedPerformers": [
     {
       "name": "Peter Cushing",
-      "count": 6,
+      "count": 7,
       "slug": "peter-cushing",
       "viewings": [
         {
@@ -466,6 +466,14 @@
           "releaseYear": "1976",
           "reviewSlug": "at-the-earths-core-1976",
           "date": "2026-08-03",
+          "medium": "Blu-ray",
+          "venue": null
+        },
+        {
+          "title": "Cash on Demand",
+          "releaseYear": "1961",
+          "reviewSlug": "cash-on-demand-1961",
+          "date": "2026-12-03",
           "medium": "Blu-ray",
           "venue": null
         }
@@ -1247,5 +1255,5 @@
       ]
     }
   ],
-  "reviewCount": 175
+  "reviewCount": 176
 }
