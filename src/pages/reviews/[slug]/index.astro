@@ -15,9 +15,10 @@ export async function getStaticPaths() {
 
   return Promise.all(
     reviewedTitles.map(async ({ data: reviewedTitle }) => {
-      const { data } = await buildReviewData(reviewedTitle);
+      const { cacheKey, data } = await buildReviewData(reviewedTitle);
 
       return {
+        cacheKey,
         params: {
           slug: reviewedTitle.review.id,
         },
