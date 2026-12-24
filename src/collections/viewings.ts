@@ -1,6 +1,10 @@
+import {
+  parseFrontmatter,
+  renderHtml,
+  renderInlineHtml,
+} from "@fshowalter/markdown-utils";
 import { z } from "astro/zod";
 import { defineCollection } from "astro:content";
-import { parseFrontmatter, renderHtml, renderInlineHtml } from "markdown-utils";
 import path from "node:path";
 
 import { toSortDate } from "~/utils/toSortDate";

@@ -1,8 +1,8 @@
 import type { LoaderContext } from "astro/loaders";
 
+import { renderInlineHtml, renderPlainText } from "@fshowalter/markdown-utils";
 import { z } from "astro/zod";
 import { defineCollection } from "astro:content";
-import { renderInlineHtml, renderPlainText } from "markdown-utils";
 import path from "node:path";
 
 import { CONTENT_ROOT } from "./contentRoot";
