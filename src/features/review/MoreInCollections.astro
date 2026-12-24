@@ -1,35 +1,28 @@
 ---
-import type { CollectionEntry } from "astro:content";
-
-import { getEntry } from "astro:content";
-
 import MoreReviews from "~/components/more-reviews/MoreReviews.astro";
 
+import type { ReviewData } from "./buildReviewData";
+
 type Props = {
-  values: CollectionEntry<"reviewedTitles">["data"]["moreCollections"];
+  values: ReviewData["moreCollections"];
 };
 
 const { values } = Astro.props;
 ---
 
-{await Promise.all(
-  values.map(async (value) => {
-    return (
-      <MoreReviews
-        cardProps={await Promise.all(
-          value.titles.map(async (title) => {
-            const reviewedTitleEntry = await getEntry(title);
-            return {
-              value: reviewedTitleEntry.data,
-            };
-          }),
-        )}
-        headingProps={{
-          accentText: value.name,
-          href: `/collections/${value.slug}/`,
-          text: "More ",
-        }}
-      />
-    );
-  }),
-)}
+{values.map((value) => {
+  return (
+    <MoreReviews
+      cardProps={value.titles.map((title) => {
+        return {
+          value: title,
+        };
+      })}
+      headingProps={{
+        accentText: value.name,
+        href: `/collections/${value.slug}/`,
+        text: "More ",
+      }}
+    />
+  );
+})}

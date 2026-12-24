@@ -1,30 +1,35 @@
 ---
-import type { CollectionEntry } from "astro:content";
-
 import { getCollection } from "astro:content";
 
+import type { ReviewData } from "~/features/review/buildReviewData";
+
+import { buildReviewData } from "~/features/review/buildReviewData";
 import ReviewPage from "~/features/review/ReviewPage.astro";
 
 type Props = {
-  reviewedTitle: CollectionEntry<"reviewedTitles">["data"];
+  data: ReviewData;
 };
 
 export async function getStaticPaths() {
   const reviewedTitles = await getCollection("reviewedTitles");
 
-  return reviewedTitles.map(({ data: reviewedTitle }) => {
-    return {
-      params: {
-        slug: reviewedTitle.review.id,
-      },
-      props: {
-        reviewedTitle,
-      },
-    };
-  });
+  return Promise.all(
+    reviewedTitles.map(async ({ data: reviewedTitle }) => {
+      const { data } = await buildReviewData(reviewedTitle);
+
+      return {
+        params: {
+          slug: reviewedTitle.review.id,
+        },
+        props: {
+          data,
+        },
+      };
+    }),
+  );
 }
 
-const { reviewedTitle } = Astro.props;
+const { data } = Astro.props;
 ---
 
-<ReviewPage reviewedTitle={reviewedTitle} />
+<ReviewPage data={data} />

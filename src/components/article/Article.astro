@@ -3,6 +3,7 @@ import type { CollectionEntry } from "astro:content";
 
 import LongFormText from "~/components/long-form-text/LongFormText.astro";
 import MoreReviews from "~/components/more-reviews/MoreReviews.astro";
+import { toMoreReviewsCardValue } from "~/components/more-reviews/toMoreReviewsCardValue";
 import { linkReviewedTitles } from "~/utils/linkReviewedTitles";
 import { mostRecentReviewedTitles } from "~/utils/mostRecentReviewedTitles";
 
@@ -25,11 +26,13 @@ const recentReviews = await mostRecentReviewedTitles(4);
 </section>
 <div class="bg-subtle pt-6 pb-16">
   <MoreReviews
-    cardProps={recentReviews.map((value) => {
-      return {
-        value: value.data,
-      };
-    })}
+    cardProps={await Promise.all(
+      recentReviews.map(async (value) => {
+        return {
+          value: await toMoreReviewsCardValue(value.data),
+        };
+      }),
+    )}
     headingProps={{
       accentText: "Reviews",
       href: `/reviews/`,

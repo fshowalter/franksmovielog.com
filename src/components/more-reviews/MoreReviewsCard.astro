@@ -1,11 +1,9 @@
 ---
-import type { CollectionEntry } from "astro:content";
-
-import { getEntry } from "astro:content";
-
 import { Grade } from "~/components/grade/Grade";
 import RenderedMarkdown from "~/components/rendered-markdown/RenderedMarkdown.astro";
 import Still from "~/components/still/Still.astro";
+
+import type { MoreReviewsCardValue } from "./toMoreReviewsCardValue";
 
 const ImageConfig = {
   height: 360,
@@ -15,12 +13,10 @@ const ImageConfig = {
 };
 
 type Props = {
-  value: CollectionEntry<"reviewedTitles">["data"];
+  value: MoreReviewsCardValue;
 };
 
 const { value } = Astro.props;
-
-const { data: review } = await getEntry(value.review);
 ---
 
 <li
@@ -49,7 +45,7 @@ const { data: review } = await getEntry(value.review);
       decoding="async"
       imageConfig={ImageConfig}
       loading="lazy"
-      slug={review.slug}
+      slug={value.slug}
     />
   </div>
   <div
@@ -64,7 +60,7 @@ const { data: review } = await getEntry(value.review);
         after:absolute after:top-0 after:left-0 after:z-above after:size-full
         hover:text-accent
       `}
-      href={`/reviews/${review.slug}/`}
+      href={`/reviews/${value.slug}/`}
     >
       {value.title}
       <span class={`text-sm leading-none font-normal text-muted`}>
@@ -75,7 +71,7 @@ const { data: review } = await getEntry(value.review);
     <Grade className="mb-4" height={18} value={value.grade} />
     <RenderedMarkdown
       class={`mb-8 leading-[1.6] tracking-prose text-muted`}
-      text={review.excerptHtml}
+      text={value.excerptHtml}
     />
     <div
       class={`

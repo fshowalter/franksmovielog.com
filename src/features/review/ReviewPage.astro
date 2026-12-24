@@ -1,9 +1,4 @@
 ---
-import type { CollectionEntry } from "astro:content";
-
-import { getEntry } from "astro:content";
-import { getEntries } from "astro:content";
-
 import { getFixedWidthPosterImageProps } from "~/assets/posters";
 import { Grade } from "~/components/grade/Grade";
 import BaseLayout from "~/components/layout/BaseLayout.astro";
@@ -11,8 +6,9 @@ import Mast from "~/components/layout/Mast.astro";
 import LongFormText from "~/components/long-form-text/LongFormText.astro";
 import MoreReviews from "~/components/more-reviews/MoreReviews.astro";
 import Still from "~/components/still/Still.astro";
-import { linkReviewedTitles } from "~/utils/linkReviewedTitles";
 import { toSentence } from "~/utils/toSentence";
+
+import type { ReviewData } from "./buildReviewData";
 
 import Credit from "./Credit.astro";
 import CreditsPoster from "./CreditsPoster.astro";
@@ -24,7 +20,7 @@ import StructuredData from "./StructuredData.astro";
 import ViewingHistory from "./ViewingHistory.astro";
 
 type Props = {
-  reviewedTitle: CollectionEntry<"reviewedTitles">["data"];
+  data: ReviewData;
 };
 
 const StillImageConfig = {
@@ -33,10 +29,9 @@ const StillImageConfig = {
   width: 960,
 };
 
-const { reviewedTitle } = Astro.props;
-
-const { data: review } = await getEntry(reviewedTitle.review);
-const moreReviews = await getEntries(reviewedTitle.moreReviews);
+const { data } = Astro.props;
+const { moreCastAndCrew, moreCollections, moreReviews, review, reviewedTitle } =
+  data;
 
 const posterImageProps = await getFixedWidthPosterImageProps(review.slug);
 ---
@@ -158,9 +153,9 @@ const posterImageProps = await getFixedWidthPosterImageProps(review.slug);
           [&>p:first-child]:first-letter:text-[56px]
           [&>p:first-child]:first-letter:font-bold
         `}
-        text={await linkReviewedTitles(review.html)}
+        text={review.html}
       />
-      <ViewingHistory reviewedTitle={reviewedTitle} />
+      <ViewingHistory viewings={data.viewings} />
       <aside
         class={`
           group/credits w-full max-w-popout bg-subtle px-container py-8
@@ -234,12 +229,12 @@ const posterImageProps = await getFixedWidthPosterImageProps(review.slug);
       `}
       data-pagefind-ignore
     >
-      <MoreFromCastAndCrew values={reviewedTitle.moreCastAndCrew} />
-      <MoreInCollections values={reviewedTitle.moreCollections} />
+      <MoreFromCastAndCrew values={moreCastAndCrew} />
+      <MoreInCollections values={moreCollections} />
       <MoreReviews
         cardProps={moreReviews.map((value) => {
           return {
-            value: value.data,
+            value,
           };
         })}
         headingProps={{
