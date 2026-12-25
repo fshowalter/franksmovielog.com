@@ -1,46 +1,13 @@
-import { cacheDir } from "astro:config/server";
-import { createHash } from "node:crypto";
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import sharp from "sharp";
 
 import type { GradeText } from "~/utils/grades";
 
-import { componentToImageBytes } from "~/utils/componentToImage";
+import { componentToImageBytes, jpegResponse } from "~/utils/componentToImage";
 import { GRADE_SVG_MAP } from "~/utils/grades";
-
-const assetsCacheDir = new URL("reviewOpenGraphImages/", cacheDir);
-await fs.mkdir(assetsCacheDir, { recursive: true });
-
-const sourceComponentHash = createHash("md5")
-  .update(
-    await fs.readFile(
-      `./src/features/review/createReviewOpenGraphImageResponse.tsx`,
-      "utf8",
-    ),
-  )
-  .digest("hex");
-
-const gradeCache: Record<
-  GradeText,
-  undefined | { buffer: Buffer; hash: string }
-> = {
-  A: undefined,
-  "A+": undefined,
-  "A-": undefined,
-  B: undefined,
-  "B+": undefined,
-  "B-": undefined,
-  C: undefined,
-  "C+": undefined,
-  "C-": undefined,
-  D: undefined,
-  "D+": undefined,
-  "D-": undefined,
-  F: undefined,
-  "F+": undefined,
-  "F-": undefined,
-};
+import {
+  openGraphCacheKey,
+  withOpenGraphDiskCache,
+} from "~/utils/openGraphCacheKey";
 
 type Props = {
   grade: GradeText;
@@ -49,113 +16,76 @@ type Props = {
   title: string;
 };
 
+/** Resized grade images, shared by every review with the same grade. */
+const gradeBuffers = new Map<string, Promise<Buffer>>();
+
 export async function createReviewOpenGraphImageResponse({
   grade,
   releaseYear,
   stillSlug,
   title,
 }: Props): Promise<Response> {
-  const image = await getReviewOpenGraphImage({
+  const key = reviewOpenGraphImageCacheKey({
     grade,
     releaseYear,
     stillSlug,
     title,
   });
 
-  return new Response(image as ArrayBufferView<ArrayBuffer>, {
-    headers: {
-      "Content-Type": "image/jpeg",
-    },
+  const image = await withOpenGraphDiskCache(key, async () => {
+    const [still, gradeBuffer] = await Promise.all([
+      sharp(`./${stillPath(stillSlug)}`)
+        .resize(1200)
+        .toBuffer(),
+      getGradeBuffer(grade),
+    ]);
+
+    return componentToImageBytes(
+      <ReviewOpenGraphImage releaseYear={releaseYear} title={title} />,
+      [
+        {
+          data: new Uint8Array(still).buffer,
+          src: "still",
+        },
+        {
+          data: new Uint8Array(gradeBuffer).buffer,
+          src: "grade",
+        },
+      ],
+    );
   });
+
+  return jpegResponse(image);
 }
 
-async function getReviewOpenGraphImage({
+/** Cache key for a review's Open Graph image. */
+export function reviewOpenGraphImageCacheKey({
   grade,
   releaseYear,
   stillSlug,
   title,
-}: {
-  grade: GradeText;
-  releaseYear: string;
-  stillSlug: string;
-  title: string;
-}): Promise<Buffer> {
-  const stillBuffer = await fs.readFile(
-    `./content/assets/stills/${stillSlug}.png`,
-  );
+}: Props): string | undefined {
+  return openGraphCacheKey({ releaseYear, title }, [
+    stillPath(stillSlug),
+    gradePath(grade),
+    "src/features/review/createReviewOpenGraphImageResponse.tsx",
+  ]);
+}
 
-  const stillHash = createHash("md5").update(stillBuffer).digest("hex");
+function getGradeBuffer(grade: GradeText): Promise<Buffer> {
+  const file = gradePath(grade);
+  let buffer = gradeBuffers.get(file);
 
-  let gradeHash: string;
-  let gradeBuffer: Buffer;
-
-  const gradeCacheEntry = gradeCache[grade];
-
-  if (gradeCacheEntry) {
-    gradeHash = gradeCacheEntry.hash;
-    gradeBuffer = gradeCacheEntry.buffer;
-  } else {
-    const { src: gradeFile } = GRADE_SVG_MAP[grade];
-
-    gradeBuffer = await sharp(path.resolve(`./public${gradeFile}`))
-      .resize(240)
-      .toBuffer();
-
-    gradeHash = createHash("md5").update(gradeBuffer).digest("hex");
-
-    gradeCache[grade] = { buffer: gradeBuffer, hash: gradeHash };
+  if (!buffer) {
+    buffer = sharp(`./${file}`).resize(240).toBuffer();
+    gradeBuffers.set(file, buffer);
   }
 
-  const cacheProps = JSON.stringify({
-    gradeHash,
-    releaseYear,
-    sourceComponentHash,
-    stillHash,
-    title,
-  });
+  return buffer;
+}
 
-  const cacheDigest = createHash("md5").update(cacheProps).digest("hex");
-
-  const cacheFilePath = new URL(
-    `${stillSlug}.${cacheDigest}.jpg`,
-    assetsCacheDir,
-  );
-
-  const cached = await fs
-    .readFile(cacheFilePath)
-    .catch((error: Error & { code: unknown }) => {
-      if (error.code !== "ENOENT") {
-        throw new Error(
-          `An error was encountered while reading the cache file. Error: ${error}`,
-        );
-      }
-    });
-
-  if (cached) {
-    return cached;
-  }
-
-  const still = await sharp(stillBuffer).resize(1200).toBuffer();
-
-  const fetchedResources = [
-    {
-      data: new Uint8Array(still).buffer,
-      src: "still",
-    },
-    {
-      data: new Uint8Array(gradeBuffer).buffer,
-      src: "grade",
-    },
-  ];
-
-  const heroImage = await componentToImageBytes(
-    <ReviewOpenGraphImage releaseYear={releaseYear} title={title} />,
-    fetchedResources,
-  );
-
-  await fs.writeFile(cacheFilePath, heroImage);
-
-  return heroImage;
+function gradePath(grade: GradeText): string {
+  return `public${GRADE_SVG_MAP[grade].src}`;
 }
 
 function ReviewOpenGraphImage({
@@ -234,4 +164,8 @@ function ReviewOpenGraphImage({
       </div>
     </div>
   );
+}
+
+function stillPath(stillSlug: string): string {
+  return `content/assets/stills/${stillSlug}.png`;
 }

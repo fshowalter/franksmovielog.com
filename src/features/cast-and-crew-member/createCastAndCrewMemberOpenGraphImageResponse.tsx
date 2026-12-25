@@ -1,41 +1,50 @@
-import { cacheDir } from "astro:config/server";
-import { createHash } from "node:crypto";
-import { promises as fs } from "node:fs";
 import sharp from "sharp";
 
-import { componentToImageBytes } from "~/utils/componentToImage";
-
-const assetsCacheDir = new URL("castAndCrewMemberOpenGraphImages/", cacheDir);
-await fs.mkdir(assetsCacheDir, { recursive: true });
-
-const sourceComponentHash = createHash("md5")
-  .update(
-    await fs.readFile(
-      `./src/features/cast-and-crew-member/createCastAndCrewMemberOpenGraphImageResponse.tsx`,
-      "utf8",
-    ),
-  )
-  .digest("hex");
+import { componentToImageBytes, jpegResponse } from "~/utils/componentToImage";
+import {
+  openGraphCacheKey,
+  withOpenGraphDiskCache,
+} from "~/utils/openGraphCacheKey";
 
 type Props = {
   name: string;
   portraitSlug: string;
 };
 
+/** Cache key for a cast and crew member's Open Graph image. */
+export function castAndCrewMemberOpenGraphImageCacheKey({
+  name,
+  portraitSlug,
+}: Props): string | undefined {
+  return openGraphCacheKey({ name }, [
+    portraitPath(portraitSlug),
+    "src/features/cast-and-crew-member/createCastAndCrewMemberOpenGraphImageResponse.tsx",
+  ]);
+}
+
 export async function createCastAndCrewMemberOpenGraphImageResponse({
   name,
   portraitSlug,
 }: Props): Promise<Response> {
-  const image = await getCastAndCrewMemberOpenGraphImage({
-    name,
-    portraitSlug,
+  const key = castAndCrewMemberOpenGraphImageCacheKey({ name, portraitSlug });
+
+  const image = await withOpenGraphDiskCache(key, async () => {
+    const portrait = await sharp(`./${portraitPath(portraitSlug)}`)
+      .resize(630)
+      .toBuffer();
+
+    return componentToImageBytes(
+      <CastAndCrewMemberOpenGraphImage name={name} />,
+      [
+        {
+          data: new Uint8Array(portrait).buffer,
+          src: "portrait",
+        },
+      ],
+    );
   });
 
-  return new Response(image as ArrayBufferView<ArrayBuffer>, {
-    headers: {
-      "Content-Type": "image/jpeg",
-    },
-  });
+  return jpegResponse(image);
 }
 
 function CastAndCrewMemberOpenGraphImage({
@@ -107,61 +116,6 @@ function CastAndCrewMemberOpenGraphImage({
   );
 }
 
-async function getCastAndCrewMemberOpenGraphImage({
-  name,
-  portraitSlug,
-}: {
-  name: string;
-  portraitSlug: string;
-}): Promise<Buffer> {
-  const portraitBuffer = await fs.readFile(
-    `./content/assets/portraits/${portraitSlug}.png`,
-  );
-
-  const portraitHash = createHash("md5").update(portraitBuffer).digest("hex");
-
-  const cacheProps = JSON.stringify({
-    name,
-    portraitHash,
-    sourceComponentHash,
-  });
-
-  const cacheDigest = createHash("md5").update(cacheProps).digest("hex");
-
-  const cacheFilePath = new URL(
-    `${portraitHash}.${cacheDigest}.jpg`,
-    assetsCacheDir,
-  );
-
-  const cached = await fs
-    .readFile(cacheFilePath)
-    .catch((error: Error & { code: unknown }) => {
-      if (error.code !== "ENOENT") {
-        throw new Error(
-          `An error was encountered while reading the cache file. Error: ${error}`,
-        );
-      }
-    });
-
-  if (cached) {
-    return cached;
-  }
-
-  const still = await sharp(portraitBuffer).resize(630).toBuffer();
-
-  const fetchedResources = [
-    {
-      data: new Uint8Array(still).buffer,
-      src: "portrait",
-    },
-  ];
-
-  const heroImage = await componentToImageBytes(
-    <CastAndCrewMemberOpenGraphImage name={name} />,
-    fetchedResources,
-  );
-
-  await fs.writeFile(cacheFilePath, heroImage);
-
-  return heroImage;
+function portraitPath(portraitSlug: string): string {
+  return `content/assets/portraits/${portraitSlug}.png`;
 }

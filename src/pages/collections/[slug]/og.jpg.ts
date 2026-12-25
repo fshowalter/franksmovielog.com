@@ -2,7 +2,10 @@ import type { APIRoute, InferGetStaticPropsType } from "astro";
 
 import { getCollection } from "astro:content";
 
-import { createOpenGraphImageResponse } from "~/utils/createOpenGraphImageResponse";
+import {
+  createOpenGraphImageResponse,
+  openGraphImageCacheKey,
+} from "~/utils/createOpenGraphImageResponse";
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
@@ -10,31 +13,29 @@ export async function getStaticPaths() {
   const collections = await getCollection("collections");
 
   return collections.map(({ data: collection }) => {
+    const image = {
+      backdropSlug: collection.slug,
+      title: collection.name,
+    };
+
     return {
+      cacheKey: openGraphImageCacheKey(image),
       params: {
         slug: collection.slug,
       },
       props: {
-        collection,
+        image,
       },
     };
   });
 }
 
 /**
- * Astro API endpoint that generates personalized Open Graph images for individual authors.
- * Creates a JPEG image featuring the author's avatar, name, and custom backdrop for social
- * media sharing when author pages are shared on platforms like Facebook, Twitter, etc.
- *
- * @param context - Astro API context object
- * @param context.props - Author props containing name and slug from getStaticPaths
- * @returns HTTP response containing the generated JPEG image with appropriate content-type headers
+ * Generates the Open Graph image for a collection's page: its backdrop with
+ * the collection name.
  */
 export const GET: APIRoute = async function get({ props }) {
-  const { collection } = props as Props;
+  const { image } = props as Props;
 
-  return await createOpenGraphImageResponse({
-    backdropSlug: collection.slug,
-    title: collection.name,
-  });
+  return await createOpenGraphImageResponse(image);
 };

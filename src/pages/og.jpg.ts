@@ -1,6 +1,11 @@
-import type { APIRoute } from "astro";
+import type { APIRoute, GetCacheKey } from "astro";
 
-import { homeOpenGraphImageResponse } from "~/features/home/homeOpenGraphImageResponse";
+import {
+  homeOpenGraphImageCacheKey,
+  homeOpenGraphImageResponse,
+} from "~/features/home/homeOpenGraphImageResponse";
+
+export const getCacheKey: GetCacheKey = () => homeOpenGraphImageCacheKey();
 
 export const GET: APIRoute = async function get() {
   return await homeOpenGraphImageResponse();

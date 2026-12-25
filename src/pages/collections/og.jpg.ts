@@ -1,10 +1,14 @@
-import type { APIRoute } from "astro";
+import type { APIRoute, GetCacheKey } from "astro";
 
-import { createOpenGraphImageResponse } from "~/utils/createOpenGraphImageResponse";
+import {
+  createOpenGraphImageResponse,
+  openGraphImageCacheKey,
+} from "~/utils/createOpenGraphImageResponse";
+
+const image = { backdropSlug: "collections", title: "Collections" };
+
+export const getCacheKey: GetCacheKey = () => openGraphImageCacheKey(image);
 
 export const GET: APIRoute = async function get() {
-  return createOpenGraphImageResponse({
-    backdropSlug: "collections",
-    title: "Collections",
-  });
+  return await createOpenGraphImageResponse(image);
 };

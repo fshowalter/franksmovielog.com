@@ -1,95 +1,51 @@
-import { cacheDir } from "astro:config/server";
-import { createHash } from "node:crypto";
-import { promises as fs } from "node:fs";
 import sharp from "sharp";
 
-import { componentToImageBytes } from "~/utils/componentToImage";
+import { componentToImageBytes, jpegResponse } from "~/utils/componentToImage";
+import {
+  openGraphCacheKey,
+  withOpenGraphDiskCache,
+} from "~/utils/openGraphCacheKey";
 
-const assetsCacheDir = new URL("openGraphImages/", cacheDir);
-await fs.mkdir(assetsCacheDir, { recursive: true });
-
-const sourceComponentHash = createHash("md5")
-  .update(
-    await fs.readFile(`./src/utils/createOpenGraphImageResponse.tsx`, "utf8"),
-  )
-  .digest("hex");
+type Props = {
+  backdropSlug: string;
+  title: string;
+};
 
 export async function createOpenGraphImageResponse({
   backdropSlug,
   title,
-}: {
-  backdropSlug: string;
-  title: string;
-}): Promise<Response> {
-  const image = await getOpenGraphImage({
-    backdropSlug,
-    title,
+}: Props): Promise<Response> {
+  const key = openGraphImageCacheKey({ backdropSlug, title });
+
+  const image = await withOpenGraphDiskCache(key, async () => {
+    const backdrop = await sharp(`./${backdropPath(backdropSlug)}`)
+      .resize(1200)
+      .toBuffer();
+
+    return componentToImageBytes(<OpenGraphImage title={title} />, [
+      {
+        data: new Uint8Array(backdrop).buffer,
+        src: "backdrop",
+      },
+    ]);
   });
 
-  return new Response(image as ArrayBufferView<ArrayBuffer>, {
-    headers: {
-      "Content-Type": "image/jpeg",
-    },
-  });
+  return jpegResponse(image);
 }
 
-async function getOpenGraphImage({
+/** Cache key for an image made by createOpenGraphImageResponse. */
+export function openGraphImageCacheKey({
   backdropSlug,
   title,
-}: {
-  backdropSlug: string;
-  title: string;
-}): Promise<Buffer> {
-  const stillBuffer = await fs.readFile(
-    `./content/assets/backdrops/${backdropSlug}.png`,
-  );
+}: Props): string | undefined {
+  return openGraphCacheKey({ title }, [
+    backdropPath(backdropSlug),
+    "src/utils/createOpenGraphImageResponse.tsx",
+  ]);
+}
 
-  const stillHash = createHash("md5").update(stillBuffer).digest("hex");
-
-  const cacheProps = JSON.stringify({
-    sourceComponentHash,
-    stillHash,
-    title,
-  });
-
-  const cacheDigest = createHash("md5").update(cacheProps).digest("hex");
-
-  const cacheFilePath = new URL(
-    `${backdropSlug}.${cacheDigest}.jpg`,
-    assetsCacheDir,
-  );
-
-  const cached = await fs
-    .readFile(cacheFilePath)
-    .catch((error: Error & { code: unknown }) => {
-      if (error.code !== "ENOENT") {
-        throw new Error(
-          `An error was encountered while reading the cache file. Error: ${error}`,
-        );
-      }
-    });
-
-  if (cached) {
-    return cached;
-  }
-
-  const still = await sharp(stillBuffer).resize(1200).toBuffer();
-
-  const fetchedResources = [
-    {
-      data: new Uint8Array(still).buffer,
-      src: "backdrop",
-    },
-  ];
-
-  const heroImage = await componentToImageBytes(
-    <OpenGraphImage title={title} />,
-    fetchedResources,
-  );
-
-  await fs.writeFile(cacheFilePath, heroImage);
-
-  return heroImage;
+function backdropPath(backdropSlug: string): string {
+  return `content/assets/backdrops/${backdropSlug}.png`;
 }
 
 function OpenGraphImage({ title }: { title: string }): React.JSX.Element {

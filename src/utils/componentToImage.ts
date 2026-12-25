@@ -4,28 +4,32 @@ import { Renderer } from "@takumi-rs/core";
 import { fromJsx } from "@takumi-rs/helpers/jsx";
 import fs from "node:fs/promises";
 
+/** Fonts read from disk for every Open Graph image. */
+export const OPEN_GRAPH_FONT_PATHS = [
+  "public/fonts/Frank-Ruhl-Libre/Frank-Ruhl-Libre-ExtraBold.ttf",
+  "public/fonts/Frank-Ruhl-Libre/Frank-Ruhl-Libre-SemiBold.ttf",
+  "public/fonts/Assistant/Assistant-Bold.ttf",
+  "public/fonts/Assistant/Assistant-SemiBold.ttf",
+] as const;
+
 const fonts = [
   {
-    data: await fs.readFile(
-      "./public/fonts/Frank-Ruhl-Libre/Frank-Ruhl-Libre-ExtraBold.ttf",
-    ),
+    data: await fs.readFile(`./${OPEN_GRAPH_FONT_PATHS[0]}`),
     name: "FrankRuhlLibre",
     weight: 800,
   },
   {
-    data: await fs.readFile(
-      "./public/fonts/Frank-Ruhl-Libre/Frank-Ruhl-Libre-SemiBold.ttf",
-    ),
+    data: await fs.readFile(`./${OPEN_GRAPH_FONT_PATHS[1]}`),
     name: "FrankRuhlLibre",
     weight: 600,
   },
   {
-    data: await fs.readFile("./public/fonts/Assistant/Assistant-Bold.ttf"),
+    data: await fs.readFile(`./${OPEN_GRAPH_FONT_PATHS[2]}`),
     name: "Assistant",
     weight: 700,
   },
   {
-    data: await fs.readFile("./public/fonts/Assistant/Assistant-SemiBold.ttf"),
+    data: await fs.readFile(`./${OPEN_GRAPH_FONT_PATHS[3]}`),
     name: "Assistant",
     weight: 600,
   },
@@ -49,12 +53,7 @@ export async function componentToImageBytes(
   });
 }
 
-export async function componentToImageResponse(
-  component: ReactNode,
-  images: { data: ArrayBuffer; src: string }[],
-): Promise<Response> {
-  const image = await componentToImageBytes(component, images);
-
+export function jpegResponse(image: Buffer): Response {
   return new Response(image as ArrayBufferView<ArrayBuffer>, {
     headers: {
       "Content-Type": "image/jpeg",
