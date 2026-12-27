@@ -2,6 +2,7 @@
 import type { AllTimeMostWatchedPerson } from "~/collections/stats";
 
 import { getFluidWidthAvatarImageProps } from "~/assets/avatars";
+import { ListItemName } from "~/components/list-item-name/ListItemName";
 
 type Props = {
   header: string;
@@ -59,11 +60,11 @@ const { header, values } = Astro.props;
                     <div
                       class={`
                         relative w-16 shrink-0 self-start overflow-hidden
-                        rounded-full shadow-all duration-500
+                        rounded-full border-default shadow-all duration-500
                         after:absolute after:top-0 after:left-0 after:z-above
                         after:size-full after:bg-default after:opacity-25
                         after:transition-all after:duration-500
-                        tablet:w-full tablet:max-w-[120px]
+                        tablet:w-full tablet:max-w-[120px] tablet:border
                         tablet:group-has-[a:hover]/list-item:scale-110
                         tablet:group-has-[a:hover]/list-item:drop-shadow-md/20
                         tablet:group-has-[a:hover]/list-item:after:opacity-0
@@ -108,18 +109,10 @@ const { header, values } = Astro.props;
                   `}
                 >
                   {person.slug ? (
-                    <a
-                      class={`
-                        text-base/5 font-semibold text-default transition-all
-                        duration-500
-                        after:absolute after:top-0 after:left-0 after:z-above
-                        after:size-full after:opacity-0
-                        hover:text-accent
-                      `}
+                    <ListItemName
                       href={`/cast-and-crew/${person.slug}/`}
-                    >
-                      <div class="leading-normal">{person.name}</div>
-                    </a>
+                      name={person.name}
+                    />
                   ) : (
                     <span
                       class={`inline-block text-base/6 font-normal text-muted`}

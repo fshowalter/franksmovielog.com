@@ -18,7 +18,7 @@ export function ListItemTitle({
   return reviewSlug ? (
     <a
       className={`
-        text-base/5 font-semibold text-default transition-all duration-500
+        text-base/5 font-medium text-default transition-all duration-500
         after:absolute after:top-0 after:left-0 after:z-above after:size-full
         after:opacity-0
         hover:text-accent
@@ -33,7 +33,7 @@ export function ListItemTitle({
     <span
       className={`
         ${className}
-        block text-base/5 font-semibold
+        block text-base/5 font-medium
         text-(--list-item-title-unreviewed-color,var(--fg-subtle))
       `}
     >

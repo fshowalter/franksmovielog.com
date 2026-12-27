@@ -15,7 +15,7 @@ export function ListItemName({
   return (
     <a
       className={`
-        leading-normal text-base font-semibold text-default transition-all
+        leading-normal text-base font-medium text-default transition-all
         duration-500
         after:absolute after:top-0 after:left-0 after:z-above after:size-full
         after:opacity-0
