@@ -26,11 +26,10 @@ const { header, values } = Astro.props;
     <div class="@container/avatar-list">
       <ol
         class={`
-          [--avatar-list-item-width:50%]
-          tablet:flex tablet:flex-wrap
-          @min-[calc((156px*3)+1px)]/avatar-list:[--avatar-list-item-width:33.33%]
-          @min-[calc((176px*4)+1px)]/avatar-list:[--avatar-list-item-width:25%]
-          @min-[calc((176px*6)+1px)]/avatar-list:[--avatar-list-item-width:16.66%]
+          auto-cols-auto [--avatar-list-item-width:50%]
+          tablet:grid
+          @min-[calc((156px*3)+1px)]/avatar-list:grid-cols-3
+          @min-[calc((176px*4)+1px)]/avatar-list:grid-cols-4
         `}
       >
         {await Promise.all(
@@ -48,9 +47,9 @@ const { header, values } = Astro.props;
                   max-w-(--breakpoint-desktop) transform-gpu flex-row
                   items-center gap-x-[5%] px-container py-4 transition-transform
                   duration-500
-                  tablet:aspect-square tablet:w-(--avatar-list-item-width)
-                  tablet:flex-col tablet:justify-start tablet:rounded-full
-                  tablet:bg-transparent tablet:p-6
+                  tablet:aspect-square tablet:w-full tablet:flex-col
+                  tablet:justify-start tablet:rounded-full tablet:bg-transparent
+                  tablet:p-6
                   desktop:p-7
                   ${person.slug ? `bg-default` : `bg-transparent`}
                 `}
