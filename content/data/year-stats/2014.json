@@ -674,37 +674,6 @@
       ]
     },
     {
-      "name": "Bram Stoker",
-      "count": 3,
-      "slug": null,
-      "viewings": [
-        {
-          "title": "Dracula 3D",
-          "releaseYear": "2012",
-          "reviewSlug": null,
-          "date": "2014-02-01",
-          "medium": "Netflix",
-          "venue": null
-        },
-        {
-          "title": "Horror of Dracula",
-          "releaseYear": "1958",
-          "reviewSlug": "horror-of-dracula-1958",
-          "date": "2014-08-16",
-          "medium": "DVD",
-          "venue": null
-        },
-        {
-          "title": "Horror of Dracula",
-          "releaseYear": "1958",
-          "reviewSlug": "horror-of-dracula-1958",
-          "date": "2014-12-20",
-          "medium": "Blu-ray",
-          "venue": null
-        }
-      ]
-    },
-    {
       "name": "Christopher Markus",
       "count": 3,
       "slug": null,
@@ -877,6 +846,29 @@
           "reviewSlug": null,
           "date": "2014-05-10",
           "medium": "Netflix",
+          "venue": null
+        }
+      ]
+    },
+    {
+      "name": "Quentin Tarantino",
+      "count": 2,
+      "slug": "quentin-tarantino",
+      "viewings": [
+        {
+          "title": "Kill Bill: Vol. 1",
+          "releaseYear": "2003",
+          "reviewSlug": "kill-bill-vol-1-2003",
+          "date": "2014-02-16",
+          "medium": "Blu-ray",
+          "venue": null
+        },
+        {
+          "title": "Kill Bill: Vol. 2",
+          "releaseYear": "2004",
+          "reviewSlug": "kill-bill-vol-2-2004",
+          "date": "2014-03-29",
+          "medium": "Blu-ray",
           "venue": null
         }
       ]
