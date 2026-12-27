@@ -48,10 +48,18 @@ const { header, values } = Astro.props;
                   items-center gap-x-[5%] px-container py-4 transition-transform
                   duration-500
                   tablet:aspect-square tablet:w-full tablet:flex-col
-                  tablet:justify-start tablet:rounded-full tablet:bg-transparent
+                  tablet:justify-start tablet:rounded-sm tablet:bg-transparent
                   tablet:p-6
                   desktop:p-7
-                  ${person.slug ? `bg-default` : `bg-transparent`}
+                  ${
+                    person.slug
+                      ? `
+                        tablet:has-[a:hover]:-translate-y-2
+                        tablet:has-[a:hover]:bg-default
+                        tablet:has-[a:hover]:drop-shadow-2xl
+                      `
+                      : `bg-transparent`
+                  }
                 `}
               >
                 {avatarImageProps ? (
@@ -64,8 +72,6 @@ const { header, values } = Astro.props;
                         after:size-full after:bg-default after:opacity-25
                         after:transition-all after:duration-500
                         tablet:w-full tablet:max-w-[120px] tablet:border
-                        tablet:group-has-[a:hover]/list-item:scale-110
-                        tablet:group-has-[a:hover]/list-item:drop-shadow-md/20
                         tablet:group-has-[a:hover]/list-item:after:opacity-0
                         tablet-landscape:max-w-[125px]
                       `}
@@ -76,7 +82,7 @@ const { header, values } = Astro.props;
                         class={`
                           w-full rotate-[0.02deg] transform-gpu
                           transition-transform duration-500
-                          tablet:group-has-[a:hover]/list-item:scale-105
+                          tablet:group-has-[a:hover]/list-item:scale-110
                         `}
                         decoding="async"
                         loading="lazy"
