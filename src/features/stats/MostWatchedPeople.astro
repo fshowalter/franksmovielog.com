@@ -127,7 +127,7 @@ const { header, values } = Astro.props;
                     >
                       {person.viewings.length} Viewings
                     </summary>
-                    <PosterList className="bg-canvas">
+                    <PosterList className="bg-subtle">
                       {await Promise.all(
                         person.viewings.map(async (viewing) => {
                           const posterImageProps =
