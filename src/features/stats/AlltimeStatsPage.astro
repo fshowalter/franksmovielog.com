@@ -71,7 +71,7 @@ const metaDescription =
     <div
       class={`
         mx-auto flex w-full max-w-(--breakpoint-desktop) flex-col items-stretch
-        gap-y-8 py-10
+        gap-y-10 py-10
         tablet:px-container
       `}
     >
@@ -79,10 +79,22 @@ const metaDescription =
         class="mx-auto w-full"
         values={stats.mostWatchedTitles}
       />
+      <AllTimeMostWatchedPeople
+        header="Most Watched Directors"
+        values={stats.mostWatchedDirectors}
+      />
+      <AllTimeMostWatchedPeople
+        header="Most Watched Performers"
+        values={stats.mostWatchedPerformers}
+      />
+      <AllTimeMostWatchedPeople
+        header="Most Watched Writers"
+        values={stats.mostWatchedWriters}
+      />
       <div
         class={`
-          mx-auto flex w-full max-w-popout flex-col items-start gap-y-8
-          laptop:max-w-unset laptop:flex-row laptop:gap-x-8
+          mx-auto mt-5 flex w-full max-w-popout flex-col items-start gap-y-10
+          laptop:mt-8 laptop:max-w-unset laptop:flex-row laptop:gap-x-8
         `}
       >
         <GradeDistribution values={stats.gradeDistribution} />
@@ -90,26 +102,12 @@ const metaDescription =
       </div>
       <div
         class={`
-          mx-auto flex w-full max-w-popout flex-col items-start gap-y-8
+          mx-auto flex w-full max-w-popout flex-col items-start gap-y-10
           laptop:max-w-unset laptop:flex-row laptop:gap-x-8
         `}
       >
         <MediaDistribution values={stats.mediaDistribution} />
         <VenueDistribution values={stats.venueDistribution} />
-      </div>
-      <div class={`mx-auto flex w-full max-w-popout flex-col gap-y-8`}>
-        <AllTimeMostWatchedPeople
-          header="Most Watched Directors"
-          values={stats.mostWatchedDirectors}
-        />
-        <AllTimeMostWatchedPeople
-          header="Most Watched Performers"
-          values={stats.mostWatchedPerformers}
-        />
-        <AllTimeMostWatchedPeople
-          header="Most Watched Writers"
-          values={stats.mostWatchedWriters}
-        />
       </div>
     </div>
   </div>
