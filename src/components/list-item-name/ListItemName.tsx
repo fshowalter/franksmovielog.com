@@ -21,6 +21,7 @@ export function ListItemName({
         after:opacity-0
         hover:text-accent
       `}
+      data-name
       href={href}
     >
       <div className="leading-normal">{name}</div>

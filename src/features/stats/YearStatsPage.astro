@@ -87,6 +87,11 @@ const metaDescription = `My ${stats.year} viewing stats. Includes my most-watche
         class="mx-auto w-full"
         values={stats.mostWatchedTitles}
       />
+      <div class={`mx-auto flex w-full flex-col gap-y-8`}>
+        <MostWatchedDirectors values={stats.mostWatchedDirectors} />
+        <MostWatchedPerformers values={stats.mostWatchedPerformers} />
+        <MostWatchedWriters values={stats.mostWatchedWriters} />
+      </div>
       <div
         class={`
           mx-auto mt-9 flex w-full max-w-popout grid-cols-2 flex-col items-start
@@ -102,11 +107,6 @@ const metaDescription = `My ${stats.year} viewing stats. Includes my most-watche
           <VenueDistribution values={stats.venueDistribution} />
         </div>
       )}
-      <div class={`mx-auto flex w-full max-w-popout flex-col gap-y-8`}>
-        <MostWatchedDirectors values={stats.mostWatchedDirectors} />
-        <MostWatchedPerformers values={stats.mostWatchedPerformers} />
-        <MostWatchedWriters values={stats.mostWatchedWriters} />
-      </div>
     </div>
   </div>
 </HeroLayout>

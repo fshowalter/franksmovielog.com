@@ -18,8 +18,9 @@ const { stats } = Astro.props;
   {stats.map((stat) => (
     <div
       class={`
-        flex size-36 flex-col justify-center rounded-full bg-default text-center
+        flex size-30 flex-col justify-center rounded-full bg-default text-center
         text-default shadow-all
+        tablet:size-36
       `}
     >
       <div

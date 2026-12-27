@@ -15,17 +15,21 @@ const maxBar = values.reduce((total, value) => total + value.count, 0);
 ---
 
 {values.length > 0 && (
-  <section
-    class={`
-      w-full bg-default px-container pb-8
-      laptop:px-12
-    `}
-  >
-    <h2 class="py-4 text-xl font-medium">{title}</h2>
+  <section class={`w-full`}>
+    <h2
+      class={`
+        px-container py-4 text-xl font-medium
+        tablet:text-center
+        laptop:py-8
+      `}
+    >
+      {title}
+    </h2>
     <div
       class={`
-        grid w-full grid-cols-[1fr_24px_auto]
+        grid w-full grid-cols-[1fr_24px_auto] bg-default px-container py-8
         tablet:whitespace-nowrap
+        laptop:px-12
       `}
     >
       {values.map((value) => {
