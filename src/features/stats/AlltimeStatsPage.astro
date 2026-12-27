@@ -3,14 +3,12 @@ import { getEntry } from "astro:content";
 
 import HeroLayout from "~/components/layout/HeroLayout.astro";
 
+import AllTimeMostWatchedPeople from "./AllTimeMostWatchedPeople.astro";
 import Callouts from "./Callouts.astro";
 import DecadeDistribution from "./DecadeDistribution.astro";
 import GradeDistribution from "./GradeDistribution.astro";
 import MediaDistribution from "./MediaDistribution.astro";
-import MostWatchedDirectors from "./MostWatchedDirectors.astro";
 import MostWatchedMovies from "./MostWatchedMovies.astro";
-import MostWatchedPerformers from "./MostWatchedPerformers.astro";
-import MostWatchedWriters from "./MostWatchedWriters.astro";
 import StatsNavigation from "./StatsNavigation.astro";
 import VenueDistribution from "./VenueDistribution.astro";
 
@@ -100,9 +98,18 @@ const metaDescription =
         <VenueDistribution values={stats.venueDistribution} />
       </div>
       <div class={`mx-auto flex w-full max-w-popout flex-col gap-y-8`}>
-        <MostWatchedDirectors values={stats.mostWatchedDirectors} />
-        <MostWatchedPerformers values={stats.mostWatchedPerformers} />
-        <MostWatchedWriters values={stats.mostWatchedWriters} />
+        <AllTimeMostWatchedPeople
+          header="Most Watched Directors"
+          values={stats.mostWatchedDirectors}
+        />
+        <AllTimeMostWatchedPeople
+          header="Most Watched Performers"
+          values={stats.mostWatchedPerformers}
+        />
+        <AllTimeMostWatchedPeople
+          header="Most Watched Writers"
+          values={stats.mostWatchedWriters}
+        />
       </div>
     </div>
   </div>
