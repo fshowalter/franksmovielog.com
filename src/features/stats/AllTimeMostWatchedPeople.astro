@@ -12,12 +12,7 @@ const { header, values } = Astro.props;
 ---
 
 {values.length > 0 && (
-  <section
-    class={`
-      mx-auto w-full max-w-[780px]
-      desktop:max-w-[1177px]
-    `}
-  >
+  <section class={`mx-auto w-full max-w-[780px]`}>
     <h2
       class={`
         px-container py-4 text-xl font-medium
@@ -72,7 +67,7 @@ const { header, values } = Astro.props;
                         tablet:group-has-[a:hover]/list-item:scale-110
                         tablet:group-has-[a:hover]/list-item:drop-shadow-md/20
                         tablet:group-has-[a:hover]/list-item:after:opacity-0
-                        tablet-landscape:max-w-[130px]
+                        tablet-landscape:max-w-[125px]
                       `}
                     >
                       <img
@@ -94,7 +89,7 @@ const { header, values } = Astro.props;
                     class={`
                       w-16 safari-border-radius-fix overflow-hidden rounded-full
                       tablet:w-full tablet:max-w-[120px]
-                      tablet-landscape:max-w-[140px]
+                      tablet-landscape:max-w-[125px]
                     `}
                   >
                     <svg
