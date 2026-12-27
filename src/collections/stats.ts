@@ -60,6 +60,23 @@ const MostWatchedPersonSchema = z
     return { count, name, slug, viewings };
   });
 
+const AllTimeMostWatchedPersonSchema = z
+  .object({
+    count: z.number(),
+    name: z.string(),
+    slug: z
+      .nullable(z.string())
+      .optional()
+      .transform((v) => v ?? undefined),
+  })
+  .transform(({ count, name, slug }) => {
+    // fix zod making anything with undefined optional
+    return { count, name, slug };
+  });
+
+export type AllTimeMostWatchedPerson = z.infer<
+  typeof AllTimeMostWatchedPersonSchema
+>;
 export type MostWatchedPerson = z.infer<typeof MostWatchedPersonSchema>;
 
 const DistributionSchema = z.object({
@@ -90,10 +107,10 @@ const AlltimeStatsSchema = z.object({
   decadeDistribution: z.array(DistributionSchema),
   gradeDistribution: z.array(GradeDistributionSchema),
   mediaDistribution: z.array(DistributionSchema),
-  mostWatchedDirectors: z.array(MostWatchedPersonSchema),
-  mostWatchedPerformers: z.array(MostWatchedPersonSchema),
+  mostWatchedDirectors: z.array(AllTimeMostWatchedPersonSchema),
+  mostWatchedPerformers: z.array(AllTimeMostWatchedPersonSchema),
   mostWatchedTitles: z.array(MostWatchedTitleSchema),
-  mostWatchedWriters: z.array(MostWatchedPersonSchema),
+  mostWatchedWriters: z.array(AllTimeMostWatchedPersonSchema),
   reviewCount: z.number(),
   statsYears: z.array(z.string()),
   titleCount: z.number(),
