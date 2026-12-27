@@ -1,7 +1,7 @@
 ---
 import type { AllTimeMostWatchedPerson } from "~/collections/stats";
 
-import { getAvatarImageProps } from "~/assets/avatars";
+import { getFluidWidthAvatarImageProps } from "~/assets/avatars";
 
 type Props = {
   header: string;
@@ -12,116 +12,142 @@ const { header, values } = Astro.props;
 ---
 
 {values.length > 0 && (
-  <section class={`w-full`}>
+  <section
+    class={`
+      mx-auto w-full max-w-[780px]
+      desktop:max-w-[1177px]
+    `}
+  >
     <h2
       class={`
-        px-container py-4 text-xl font-medium [counter-reset:count]
-        laptop:text-center
+        px-container py-4 text-xl font-medium
+        tablet:text-center tablet:text-2xl
+        laptop:py-8
       `}
     >
       {header}
     </h2>
-    <ol
-      class={`
-        grid w-full
-        grid-cols-[var(--container-padding)_auto_auto_1fr_var(--container-padding)]
-        laptop:grid-cols-[3rem_auto_auto_1fr_3rem]
-      `}
-    >
-      {await Promise.all(
-        values.map(async (person) => {
-          const avatarImageProps = await getAvatarImageProps(person.slug);
-          // The avatar's imperceptible rotate-[0.02deg] stops Firefox from
-          // snapping it to whole pixels as it scales, which makes the zoom jerky.
-          return (
-            <li
-              class={`
-                group/list-item relative col-span-5 mb-1 grid grid-cols-subgrid
-                bg-default py-4 transition-all [counter-increment:count]
-                before:relative before:col-start-2 before:self-center
-                before:pr-3 before:text-subtle
-                before:content-[counter(count,decimal)"."]
-                tablet-landscape:before:text-center
-                tablet-landscape:has-[a:hover]:z-above
-                tablet-landscape:has-[a:hover]:scale-[103%]
-                tablet-landscape:has-[a:hover]:transform-gpu
-                tablet-landscape:has-[a:hover]:shadow-all
-                tablet-landscape:has-[a:hover]:drop-shadow-2xl
-                tablet-landscape:has-[a:hover]:duration-500
-              `}
-            >
-              <div class={`relative rounded-full`}>
-                <div
-                  class={`
-                    w-16 safari-border-radius-fix overflow-hidden rounded-full
-                    ${person.slug ? "drop-shadow-md" : ""}
-                    tablet:w-20
-                  `}
-                >
-                  {avatarImageProps ? (
-                    <img
-                      alt=""
-                      {...avatarImageProps}
-                      class={`
-                        w-full rotate-[0.02deg] transform-gpu
-                        transition-transform duration-500
-                        group-has-[a:hover]/list-item:scale-110
-                      `}
-                    />
-                  ) : (
-                    <div>
-                      <svg
-                        fill="var(--border-color-slight)"
-                        viewBox="0 0 32 32"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path d="M27,24.23669V27a1,1,0,0,1-1,1H5a1,1,0,0,1-1-1V24.23669a1.57806,1.57806,0,0,1,.93115-1.36462L10.0672,20.167A5.02379,5.02379,0,0,0,14.55273,23h1.89454a5.02336,5.02336,0,0,0,4.48535-2.83313l5.13623,2.7052A1.57806,1.57806,0,0,1,27,24.23669ZM9.64478,14.12573a2.99143,2.99143,0,0,0,1.31073,1.462l.66583,3.05176A2.99994,2.99994,0,0,0,14.55237,21h1.89526a2.99994,2.99994,0,0,0,2.931-2.36047l.66583-3.05176a2.99115,2.99115,0,0,0,1.31073-1.462l.28-.75146A1.2749,1.2749,0,0,0,21,11.62988V9c0-3-2-5-5.5-5S10,6,10,9v2.62988a1.2749,1.2749,0,0,0-.63519,1.74439Z" />
-                      </svg>
-                    </div>
-                  )}
-                </div>
-              </div>
-              <div
+    <div class="@container/avatar-list">
+      <ol
+        class={`
+          [--avatar-list-item-width:50%]
+          tablet:flex tablet:flex-wrap
+          @min-[calc((156px*3)+1px)]/avatar-list:[--avatar-list-item-width:33.33%]
+          @min-[calc((176px*4)+1px)]/avatar-list:[--avatar-list-item-width:25%]
+          @min-[calc((176px*6)+1px)]/avatar-list:[--avatar-list-item-width:16.66%]
+        `}
+      >
+        {await Promise.all(
+          values.map(async (person) => {
+            const avatarImageProps = await getFluidWidthAvatarImageProps(
+              person.slug,
+              140,
+            );
+            // The avatar's imperceptible rotate-[0.02deg] stops Firefox from
+            // snapping it to whole pixels as it scales, which makes the zoom jerky.
+            return (
+              <li
                 class={`
-                  flex flex-col justify-center pl-4
-                  tablet:pl-6
+                  group/list-item relative mb-1 flex w-full
+                  max-w-(--breakpoint-desktop) transform-gpu flex-row
+                  items-center gap-x-[5%] px-container py-4 transition-transform
+                  duration-500
+                  tablet:aspect-square tablet:w-(--avatar-list-item-width)
+                  tablet:flex-col tablet:justify-start tablet:rounded-full
+                  tablet:bg-transparent tablet:p-6
+                  desktop:p-7
+                  ${person.slug ? `bg-default` : `bg-transparent`}
                 `}
               >
-                {person.slug ? (
-                  <a
-                    class={`
-                      leading-normal text-base font-semibold transition-all
-                      duration-500
-                      after:absolute after:top-0 after:left-0 after:z-above
-                      after:size-full after:opacity-0
-                      hover:text-accent
-                    `}
-                    href={`/cast-and-crew/${person.slug}/`}
-                  >
-                    <div class="leading-normal">{person.name}</div>
-                  </a>
+                {avatarImageProps ? (
+                  <div class={`relative rounded-full`}>
+                    <div
+                      class={`
+                        relative w-16 shrink-0 self-start overflow-hidden
+                        rounded-full shadow-all duration-500
+                        after:absolute after:top-0 after:left-0 after:z-above
+                        after:size-full after:bg-default after:opacity-25
+                        after:transition-all after:duration-500
+                        tablet:w-full tablet:max-w-[120px]
+                        tablet:group-has-[a:hover]/list-item:scale-110
+                        tablet:group-has-[a:hover]/list-item:drop-shadow-md/20
+                        tablet:group-has-[a:hover]/list-item:after:opacity-0
+                        tablet-landscape:max-w-[140px]
+                      `}
+                    >
+                      <img
+                        alt=""
+                        {...avatarImageProps}
+                        class={`
+                          w-full rotate-[0.02deg] transform-gpu
+                          transition-transform duration-500
+                          tablet:group-has-[a:hover]/list-item:scale-105
+                        `}
+                        decoding="async"
+                        loading="lazy"
+                        sizes="auto"
+                      />
+                    </div>
+                  </div>
                 ) : (
-                  <span
+                  <div
                     class={`
-                      inline-block font-serif text-base/6 font-normal text-muted
+                      w-16 max-w-[150px] safari-border-radius-fix
+                      overflow-hidden rounded-full
+                      tablet:w-full tablet:max-w-[120px]
+                      tablet-landscape:max-w-[140px]
                     `}
                   >
-                    {person.name}
-                  </span>
+                    <svg
+                      fill="var(--border-color-slight)"
+                      viewBox="0 0 32 32"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path d="M27,24.23669V27a1,1,0,0,1-1,1H5a1,1,0,0,1-1-1V24.23669a1.57806,1.57806,0,0,1,.93115-1.36462L10.0672,20.167A5.02379,5.02379,0,0,0,14.55273,23h1.89454a5.02336,5.02336,0,0,0,4.48535-2.83313l5.13623,2.7052A1.57806,1.57806,0,0,1,27,24.23669ZM9.64478,14.12573a2.99143,2.99143,0,0,0,1.31073,1.462l.66583,3.05176A2.99994,2.99994,0,0,0,14.55237,21h1.89526a2.99994,2.99994,0,0,0,2.931-2.36047l.66583-3.05176a2.99115,2.99115,0,0,0,1.31073-1.462l.28-.75146A1.2749,1.2749,0,0,0,21,11.62988V9c0-3-2-5-5.5-5S10,6,10,9v2.62988a1.2749,1.2749,0,0,0-.63519,1.74439Z" />
+                    </svg>
+                  </div>
                 )}
                 <div
                   class={`
-                    mt-[6px] font-sans text-[13px] font-normal tracking-prose
-                    text-nowrap text-subtle
+                    flex flex-col justify-center
+                    tablet:mt-2 tablet:w-full tablet:text-center
                   `}
                 >
-                  {person.count} Viewings
+                  {person.slug ? (
+                    <a
+                      class={`
+                        text-base/5 font-semibold text-default transition-all
+                        duration-500
+                        after:absolute after:top-0 after:left-0 after:z-above
+                        after:size-full after:opacity-0
+                        hover:text-accent
+                      `}
+                      href={`/cast-and-crew/${person.slug}/`}
+                    >
+                      <div class="leading-normal">{person.name}</div>
+                    </a>
+                  ) : (
+                    <span
+                      class={`inline-block text-base/6 font-normal text-muted`}
+                    >
+                      {person.name}
+                    </span>
+                  )}
+                  <div
+                    class={`
+                      mt-0.5 font-sans text-[13px] font-normal tracking-prose
+                      text-nowrap text-subtle
+                      tablet:text-sm
+                    `}
+                  >
+                    {person.count} Viewings
+                  </div>
                 </div>
-              </div>
-            </li>
-          );
-        }),
-      )}
-    </ol>
+              </li>
+            );
+          }),
+        )}
+      </ol>
+    </div>
   </section>
 )}
