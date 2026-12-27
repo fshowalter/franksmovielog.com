@@ -43,7 +43,7 @@ const { header, values } = Astro.props;
                 before:content-[counter(count,decimal)"."]
                 tablet-landscape:before:text-center
                 tablet-landscape:has-[a:hover]:z-above
-                tablet-landscape:has-[a:hover]:scale-[105%]
+                tablet-landscape:has-[a:hover]:scale-[103%]
                 tablet-landscape:has-[a:hover]:transform-gpu
                 tablet-landscape:has-[a:hover]:shadow-all
                 tablet-landscape:has-[a:hover]:drop-shadow-2xl
@@ -90,9 +90,11 @@ const { header, values } = Astro.props;
                 {person.slug ? (
                   <a
                     class={`
-                      leading-normal text-base font-semibold text-accent
+                      leading-normal text-base font-semibold transition-all
+                      duration-500
                       after:absolute after:top-0 after:left-0 after:z-above
                       after:size-full after:opacity-0
+                      hover:text-accent
                     `}
                     href={`/cast-and-crew/${person.slug}/`}
                   >
