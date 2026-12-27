@@ -1355,61 +1355,6 @@
       ]
     },
     {
-      "name": "Larry Lieber",
-      "count": 6,
-      "slug": null,
-      "viewings": [
-        {
-          "title": "Iron Man 2",
-          "releaseYear": "2010",
-          "reviewSlug": null,
-          "date": "2020-05-02",
-          "medium": "4k UHD Blu-ray",
-          "venue": null
-        },
-        {
-          "title": "Thor",
-          "releaseYear": "2011",
-          "reviewSlug": null,
-          "date": "2020-05-09",
-          "medium": "4k UHD Blu-ray",
-          "venue": null
-        },
-        {
-          "title": "Iron Man 3",
-          "releaseYear": "2013",
-          "reviewSlug": null,
-          "date": "2020-05-31",
-          "medium": "4k UHD Blu-ray",
-          "venue": null
-        },
-        {
-          "title": "Thor: The Dark World",
-          "releaseYear": "2013",
-          "reviewSlug": null,
-          "date": "2020-06-06",
-          "medium": "4k UHD Blu-ray",
-          "venue": null
-        },
-        {
-          "title": "Thor: Ragnarok",
-          "releaseYear": "2017",
-          "reviewSlug": "thor-ragnarok-2017",
-          "date": "2020-09-26",
-          "medium": "4k UHD Blu-ray",
-          "venue": null
-        },
-        {
-          "title": "Ant-Man and the Wasp",
-          "releaseYear": "2018",
-          "reviewSlug": "ant-man-and-the-wasp-2018",
-          "date": "2020-10-24",
-          "medium": "Disney+",
-          "venue": null
-        }
-      ]
-    },
-    {
       "name": "Lucio Fulci",
       "count": 5,
       "slug": "lucio-fulci",
@@ -1636,32 +1581,63 @@
       ]
     },
     {
-      "name": "Joe Simon",
+      "name": "Alfred Hitchcock",
+      "count": 3,
+      "slug": "alfred-hitchcock",
+      "viewings": [
+        {
+          "title": "Blackmail",
+          "releaseYear": "1929",
+          "reviewSlug": "blackmail-1929",
+          "date": "2020-07-10",
+          "medium": "Kanopy",
+          "venue": null
+        },
+        {
+          "title": "Murder!",
+          "releaseYear": "1930",
+          "reviewSlug": "murder-1930",
+          "date": "2020-09-28",
+          "medium": "iTunes",
+          "venue": null
+        },
+        {
+          "title": "Juno and the Paycock",
+          "releaseYear": "1930",
+          "reviewSlug": "juno-and-the-paycock-1930",
+          "date": "2020-11-02",
+          "medium": "DVD",
+          "venue": null
+        }
+      ]
+    },
+    {
+      "name": "James Kevin McGuinness",
       "count": 3,
       "slug": null,
       "viewings": [
         {
-          "title": "Captain America: The First Avenger",
-          "releaseYear": "2011",
-          "reviewSlug": null,
-          "date": "2020-05-16",
-          "medium": "4k UHD Blu-ray",
+          "title": "The Black Watch",
+          "releaseYear": "1929",
+          "reviewSlug": "the-black-watch-1929",
+          "date": "2020-07-12",
+          "medium": "iTunes",
           "venue": null
         },
         {
-          "title": "Captain America: The Winter Soldier",
-          "releaseYear": "2014",
-          "reviewSlug": null,
-          "date": "2020-06-13",
-          "medium": "4k UHD Blu-ray",
+          "title": "Men Without Women",
+          "releaseYear": "1930",
+          "reviewSlug": "men-without-women-1930",
+          "date": "2020-09-11",
+          "medium": "iTunes",
           "venue": null
         },
         {
-          "title": "Captain America: Civil War",
-          "releaseYear": "2016",
-          "reviewSlug": "captain-america-civil-war-2016",
-          "date": "2020-07-25",
-          "medium": "4k UHD Blu-ray",
+          "title": "Salute",
+          "releaseYear": "1929",
+          "reviewSlug": "salute-1929",
+          "date": "2020-10-09",
+          "medium": "VHS-rip",
           "venue": null
         }
       ]
