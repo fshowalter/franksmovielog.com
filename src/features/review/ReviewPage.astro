@@ -144,22 +144,25 @@ const posterImageProps = await getFixedWidthPosterImageProps(review.slug);
         laptop:gap-20 laptop:pb-32
       `}
     >
-      <LongFormText
-        class={`
-          max-w-prose
-          first-letter:leading-[.8] first-letter:text-default
-          tablet:first-letter:pr-3
-          laptop:first-letter:text-[64px]
-          dark:font-light
-          [&>p:first-child]:first-letter:float-left
-          [&>p:first-child]:first-letter:mt-[6px]
-          [&>p:first-child]:first-letter:pr-2
-          [&>p:first-child]:first-letter:font-sans
-          [&>p:first-child]:first-letter:text-[56px]
-          [&>p:first-child]:first-letter:font-bold
-        `}
-        text={await linkReviewedTitles(review.html)}
-      />
+      {/* The search box uses this id and Viewing History's to find the review. */}
+      <div class="contents" id="review">
+        <LongFormText
+          class={`
+            max-w-prose
+            first-letter:leading-[.8] first-letter:text-default
+            tablet:first-letter:pr-3
+            laptop:first-letter:text-[64px]
+            dark:font-light
+            [&>p:first-child]:first-letter:float-left
+            [&>p:first-child]:first-letter:mt-[6px]
+            [&>p:first-child]:first-letter:pr-2
+            [&>p:first-child]:first-letter:font-sans
+            [&>p:first-child]:first-letter:text-[56px]
+            [&>p:first-child]:first-letter:font-bold
+          `}
+          text={await linkReviewedTitles(review.html)}
+        />
+      </div>
       <ViewingHistory reviewedTitle={reviewedTitle} />
       <aside
         class={`

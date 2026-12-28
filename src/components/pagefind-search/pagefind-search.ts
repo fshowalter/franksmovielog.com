@@ -11,7 +11,10 @@ type Pagefind = {
 };
 
 type PagefindDocument = {
+  // Elements with an id. The location is an index into the words of the content.
+  anchors: { id: string; location: number }[];
   excerpt: string;
+  locations: number[];
   meta: {
     image?: string;
     image_alt?: string;
@@ -20,6 +23,8 @@ type PagefindDocument = {
     unreviewed?: string;
     year?: string;
   };
+  plain_excerpt: string;
+  raw_content: string;
   url: string;
 };
 
@@ -42,6 +47,9 @@ type SearchState =
   | { kind: "error"; message: string }
   | { kind: "idle" }
   | { kind: "loading"; query: string };
+
+// Words, matching Pagefind's default.
+const EXCERPT_LENGTH = 30;
 
 class PagefindSearch extends HTMLElement {
   private clickHandler: ((e: MouseEvent) => void) | undefined;
@@ -282,7 +290,8 @@ class PagefindSearch extends HTMLElement {
     link.href = doc.url;
     link.textContent = doc.meta.title;
 
-    clone.querySelector("[data-field='excerpt']")!.innerHTML = doc.excerpt;
+    clone.querySelector("[data-field='excerpt']")!.innerHTML =
+      buildExcerpt(doc);
 
     const imageWrapper = clone.querySelector<HTMLElement>(
       "[data-field='image-wrapper']",
@@ -543,6 +552,28 @@ class PagefindSearch extends HTMLElement {
 
 if (!customElements.get("pagefind-search")) {
   customElements.define("pagefind-search", PagefindSearch);
+}
+
+/**
+ * Pagefind's excerpt if it's all from the review, otherwise the review's opening.
+ * Title matches would otherwise show the page header, which repeats the title.
+ */
+function buildExcerpt(doc: PagefindDocument): string {
+  const start = doc.anchors.find(({ id }) => id === "review")?.location;
+  const end = doc.anchors.find(({ id }) => id === "viewing-history")?.location;
+  if (start === undefined || end === undefined) return doc.excerpt;
+
+  // Split as Pagefind does, so its word locations line up.
+  const words = doc.raw_content.split(/[^\S\u{FEFF}]+/u).slice(start, end);
+  if (words.join(" ").includes(doc.plain_excerpt)) return doc.excerpt;
+
+  const matches = new Set(doc.locations);
+  return words
+    .slice(0, EXCERPT_LENGTH)
+    .map((word, index) =>
+      matches.has(start + index) ? `<mark>${word}</mark>` : word,
+    )
+    .join(" ");
 }
 
 function formatCounter(total: number, query: string): string {
