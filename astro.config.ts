@@ -4,6 +4,9 @@ import pagefind from "@fshowalter/astro-pagefind";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
+import { CONTENT_ROOT } from "./src/collections/contentRoot";
+import { unreviewedSearchIndex } from "./src/integrations/unreviewedSearchIndex";
+
 // https://astro.build/config
 export default defineConfig({
   build: {
@@ -26,6 +29,7 @@ export default defineConfig({
       filter: (page) => page !== "https://www.franksmovielog.com/gone/",
     }),
     pagefind(),
+    unreviewedSearchIndex({ contentRoot: CONTENT_ROOT }),
   ],
   site: "https://www.franksmovielog.com",
   trailingSlash: "always",

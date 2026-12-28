@@ -6,13 +6,20 @@ import { debounce } from "~/utils/debounce";
 type Pagefind = {
   destroy(): Promise<void>;
   init(): Promise<void>;
-  mergeIndex(url: string, options: { baseUrl: string }): void;
+  mergeIndex(url: string, options: { baseUrl: string }): Promise<void>;
   search(query: string): Promise<{ results: PagefindResult[] }>;
 };
 
 type PagefindDocument = {
   excerpt: string;
-  meta: { image?: string; image_alt?: string; title: string };
+  meta: {
+    image?: string;
+    image_alt?: string;
+    lastWatched?: string;
+    title: string;
+    unreviewed?: string;
+    year?: string;
+  };
   url: string;
 };
 
@@ -62,6 +69,7 @@ class PagefindSearch extends HTMLElement {
   private searchGeneration = 0;
   private skeletonTemplate!: HTMLTemplateElement;
   private state: SearchState = { kind: "idle" };
+  private unreviewedTemplate!: HTMLTemplateElement;
   private readonly win = globalThis as unknown as Window;
 
   connectedCallback(): void {
@@ -108,6 +116,9 @@ class PagefindSearch extends HTMLElement {
     this.resultTemplate = this.querySelector<HTMLTemplateElement>(
       "template[data-result-item]",
     )!;
+    this.unreviewedTemplate = this.querySelector<HTMLTemplateElement>(
+      "template[data-unreviewed-item]",
+    )!;
     this.skeletonTemplate = this.querySelector<HTMLTemplateElement>(
       "template[data-skeleton]",
     )!;
@@ -125,6 +136,7 @@ class PagefindSearch extends HTMLElement {
       !this.loadMoreWrapper ||
       !this.loadMoreButton ||
       !this.resultTemplate ||
+      !this.unreviewedTemplate ||
       !this.skeletonTemplate ||
       !this.emptyTemplate ||
       !this.errorTemplate
@@ -186,6 +198,7 @@ class PagefindSearch extends HTMLElement {
 
         this.pagefind = pagefindModule;
         await this.pagefind.init();
+        await this.mergeUnreviewedIndex(pagefindModule);
         this.pagefindInitialized = true;
       } catch (error) {
         console.error("Failed to initialize search:", error);
@@ -291,6 +304,20 @@ class PagefindSearch extends HTMLElement {
     return clone;
   }
 
+  // Unlinked, since these titles have no page.
+  private cloneUnreviewedResult(doc: PagefindDocument): DocumentFragment {
+    const clone = this.unreviewedTemplate.content.cloneNode(
+      true,
+    ) as DocumentFragment;
+    clone.querySelector("[data-field='title']")!.textContent = doc.meta.title;
+    clone.querySelector("[data-field='year']")!.textContent =
+      doc.meta.year ?? "";
+    clone.querySelector("[data-field='last-watched']")!.textContent =
+      doc.meta.lastWatched ?? "";
+
+    return clone;
+  }
+
   private async handleSearch(query: string): Promise<void> {
     if (!this.pagefindInitialized) return;
 
@@ -381,6 +408,22 @@ class PagefindSearch extends HTMLElement {
     }
   }
 
+  // Reviews should stay searchable if this index is missing. A failed merge
+  // breaks every later search, so check the index is there first.
+  private async mergeUnreviewedIndex(pagefind: Pagefind): Promise<void> {
+    const indexPath = `${this.config.bundlePath}unreviewed`;
+    try {
+      const response = await fetch(`${indexPath}/pagefind-entry.json`);
+      if (!response.ok) return;
+
+      await pagefind.mergeIndex(indexPath, {
+        baseUrl: import.meta.env.BASE_URL,
+      });
+    } catch (error) {
+      console.error("Failed to load unreviewed titles:", error);
+    }
+  }
+
   /**
    * Dispatch rendering to the method for the current state.
    * Contains only a switch — no inline HTML, no conditionals.
@@ -457,7 +500,11 @@ class PagefindSearch extends HTMLElement {
 
     const ol = win.document.createElement("ol");
     for (const result of results) {
-      ol.append(this.cloneResult(result));
+      ol.append(
+        result.meta.unreviewed
+          ? this.cloneUnreviewedResult(result)
+          : this.cloneResult(result),
+      );
     }
     this.resultsContainer.replaceChildren(ol);
 
