@@ -43,7 +43,7 @@ On macOS, test Safari behavior by driving the built-in WebKit from a small Swift
 - Save the program outside the repo, then build it with `swiftc webkit.swift -swift-version 5 -o webkit`.
 - Run `./webkit <url> <width> <height> <script.js> <out.png>` against the dev server, or a production build for CSS the minifier might change.
 - The script is an async function body: use `await`, and `return` a string to print. The screenshot is taken after it finishes.
-- It opens a small window on screen while it runs.
+- It opens a small window on screen while it runs. Run one at a time: WebKit pauses transitions in covered windows, which gives false readings.
 - Elements hidden at the current width still report computed styles, so check they're visible before trusting a value.
 - This is macOS WebKit, not iOS. Things like the collapsing address bar still need a check on a phone, so say so when reporting results.
 

@@ -35,7 +35,7 @@ export function CalendarMonth({
           className={`
             hidden bg-calendar
             tablet-landscape:sticky
-            tablet-landscape:top-(--calendar-scroll-offset)
+            tablet-landscape:top-[calc(var(--mast-offset)+var(--calendar-scroll-offset))]
             tablet-landscape:z-above tablet-landscape:table-header-group
           `}
         >

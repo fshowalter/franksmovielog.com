@@ -50,7 +50,8 @@ export function MonthNavigationHeader({
   return (
     <div
       className={`
-        sticky top-(--filter-and-sort-container-scroll-offset)
+        sticky
+        top-[calc(var(--mast-offset)+var(--filter-and-sort-container-scroll-offset))]
         z-[calc(var(--z-index-above)+1)] flex max-w-(--breakpoint-desktop)
         items-center justify-between border-b border-default bg-subtle
         px-container py-4

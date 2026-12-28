@@ -21,12 +21,12 @@ const { dropShadow = false } = Astro.props;
     <svg
       class:list={[
         `
-          size-8
+          size-8 transition-all duration-500
           group-hover/button:text-accent
         `,
         dropShadow &&
           `
-            drop-shadow-[0_2px_2px_rgba(0,0,0,0.4)] transition-all duration-500
+            drop-shadow-[0_2px_2px_rgba(0,0,0,0.4)]
             group-hover/button:drop-shadow-none
           `,
       ]}

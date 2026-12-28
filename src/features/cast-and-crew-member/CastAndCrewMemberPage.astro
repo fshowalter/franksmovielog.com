@@ -48,6 +48,10 @@ const portraitImageProps = await getPortraitImageProps(
 >
   <Mast hasBackdrop={true} hideLogo={false} slot="mast" />
   <header class:list={[`relative bg-footer text-white`]}>
+    {/* The title sits high in this header, so fill the mast within its own height. */}
+    <div
+      class={`absolute top-0 h-[calc(var(--mast-offset)*2)] w-px hero-timeline`}
+    ></div>
     <div
       class={`
         mx-auto flex w-full flex-wrap items-center justify-center
