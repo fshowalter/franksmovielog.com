@@ -20,7 +20,7 @@ const { dropShadow = false, fadeScrim = false } = Astro.props;
         after:bg-[rgba(0,0,0,.5)] after:blur-3xl
         has-[a:hover]:text-shadow-none
       `,
-    fadeScrim && `supports-[animation-timeline:view()]:after:mast-scrim-fade`,
+    fadeScrim && `mast-pinned:after:mast-scrim-fade`,
   ]}
 >
   <div

@@ -9,11 +9,9 @@ import SiteNav from "./SiteNav.astro";
 type Props = {
   hasBackdrop: boolean;
   hideLogo: boolean;
-  /** Pins the mast, filling its background as the hero scrolls away. Leave off for pages with their own sticky bar. */
-  isPinned?: boolean;
 };
 
-const { hasBackdrop, hideLogo, isPinned = false } = Astro.props;
+const { hasBackdrop, hideLogo } = Astro.props;
 ---
 
 <header
@@ -28,17 +26,26 @@ const { hasBackdrop, hideLogo, isPinned = false } = Astro.props;
     hasBackdrop
       ? `absolute [--mast-color:#fff]`
       : `static [--mast-color:var(--color-default)]`,
-    isPinned &&
+    !hasBackdrop &&
+      `mast-pinned:sticky mast-pinned:top-0 mast-pinned:mast-fill-page`,
+    hasBackdrop &&
       `
-        supports-[animation-timeline:view()]:fixed
-        supports-[animation-timeline:view()]:inset-x-0
-        supports-[animation-timeline:view()]:top-0
-        supports-[animation-timeline:view()]:mast-fill
+        mast-pinned:fixed mast-pinned:inset-x-0 mast-pinned:top-0
+        mast-pinned:mast-fill
       `,
   ]}
-  data-mast-pinned={isPinned}
 >
-  {hideLogo ? <div /> : <Logo dropShadow={hasBackdrop} fadeScrim={isPinned} />}
+  {hideLogo && (
+    <div
+      class={`
+        invisible
+        mast-pinned:mast-logo-fade
+      `}
+    >
+      <Logo />
+    </div>
+  )}
+  {!hideLogo && <Logo dropShadow={hasBackdrop} fadeScrim={hasBackdrop} />}
   <div class="flex items-center">
     <nav
       class={`
@@ -53,27 +60,25 @@ const { hasBackdrop, hideLogo, isPinned = false } = Astro.props;
               class:list={[
                 `
                   relative block leading-10 tracking-serif-wide
-                  whitespace-nowrap
+                  whitespace-nowrap transition-colors duration-500
+                  has-[a:hover]:text-accent
                 `,
                 hasBackdrop &&
                   `
                     after:absolute after:top-0 after:left-0 after:size-full
                     after:bg-[rgba(0,0,0,.9)] after:blur-3xl
                   `,
-                isPinned &&
-                  `supports-[animation-timeline:view()]:after:mast-scrim-fade`,
+                hasBackdrop && `mast-pinned:after:mast-scrim-fade`,
               ]}
             >
               <a
                 class:list={[
                   `
-                    relative z-above block text-inherit transition-all
-                    duration-500
+                    relative z-above block transition-[text-shadow] duration-500
                     after:absolute after:bottom-1 after:left-0 after:h-px
                     after:w-full after:origin-center after:scale-x-0
                     after:bg-accent after:transition-transform
                     after:duration-500
-                    hover:text-accent
                     hover:after:scale-x-100
                   `,
                   hasBackdrop &&

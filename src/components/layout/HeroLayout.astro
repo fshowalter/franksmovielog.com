@@ -9,20 +9,13 @@ type Props = {
   baseLayoutProps: Omit<ComponentProps<typeof BaseLayout>, "children">;
   heroProps: ComponentProps<typeof Hero>;
   hideLogo?: boolean;
-  pinMast?: boolean;
 };
 
-const {
-  baseLayoutProps,
-  heroProps,
-  hideLogo = false,
-  pinMast = false,
-  ...rest
-} = Astro.props;
+const { baseLayoutProps, heroProps, hideLogo = false, ...rest } = Astro.props;
 ---
 
 <BaseLayout {...baseLayoutProps} {...rest}>
-  <Mast hasBackdrop={true} hideLogo={hideLogo} isPinned={pinMast} slot="mast" />
+  <Mast hasBackdrop={true} hideLogo={hideLogo} slot="mast" />
   <Hero {...heroProps} />
   <slot />
 </BaseLayout>
