@@ -3,7 +3,8 @@
   "entry": [
     "src/pages/**/*.astro",
     "src/components/pagefind-search/pagefind-search.ts",
-    "src/components/nav-drawer/navDrawer.ts"
+    "src/components/nav-drawer/navDrawer.ts",
+    "src/features/stats/mostWatchedPeople.ts"
   ],
   "project": ["**/*"]
 }

@@ -37,6 +37,7 @@ const { header, values } = Astro.props;
           @min-[calc((156px*3)+1px)]/avatar-list:grid-cols-3
           @min-[calc((176px*4)+1px)]/avatar-list:grid-cols-4
         `}
+        data-most-watched-people
       >
         {await Promise.all(
           values.map(async (person) => {
@@ -246,3 +247,5 @@ const { header, values } = Astro.props;
     </div>
   </section>
 )}
+
+<script src="./mostWatchedPeople.ts"></script>
