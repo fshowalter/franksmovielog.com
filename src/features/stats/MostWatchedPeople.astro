@@ -102,14 +102,15 @@ const { header, values } = Astro.props;
                         <div
                           class={`
                             relative max-w-[120px] shrink-0 self-start
-                            overflow-hidden rounded-full border-accent/25
-                            shadow-all duration-500
+                            overflow-hidden rounded-full border-subtle/15
+                            shadow-all transition-all
                             after:absolute after:top-0 after:left-0
                             after:z-above after:size-full after:bg-default
                             after:opacity-25 after:transition-all
                             after:duration-500
                             tablet:w-full tablet:border
                             tablet:group-hover/list-item:border-accent
+                            tablet:group-hover/list-item:duration-500
                             tablet:group-hover/list-item:after:opacity-0
                             tablet-landscape:max-w-[125px]
                           `}
@@ -132,8 +133,11 @@ const { header, values } = Astro.props;
                       <div
                         class={`
                           w-1/4 max-w-[120px] safari-border-radius-fix
-                          overflow-hidden rounded-full p-1
-                          tablet:w-full tablet:p-0
+                          overflow-hidden rounded-full border border-subtle/15
+                          p-2 transition-all
+                          tablet:w-full tablet:p-3
+                          tablet:group-hover/list-item:border-accent
+                          tablet:group-hover/list-item:duration-500
                           tablet-landscape:max-w-[125px]
                         `}
                       >
