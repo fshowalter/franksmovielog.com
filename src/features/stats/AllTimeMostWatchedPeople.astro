@@ -48,17 +48,18 @@ const { header, values } = Astro.props;
                   items-center gap-x-[5%] px-container py-4 transition-transform
                   duration-500
                   tablet:aspect-square tablet:w-full tablet:flex-col
-                  tablet:justify-start tablet:rounded-lg tablet:bg-transparent
+                  tablet:justify-start tablet:rounded-lg tablet:bg-[unset]
                   tablet:p-6
                   desktop:p-7
                   ${
                     person.slug
                       ? `
+                        bg-default
                         tablet:has-[a:hover]:-translate-y-2
                         tablet:has-[a:hover]:bg-default
                         tablet:has-[a:hover]:drop-shadow-2xl
                       `
-                      : `bg-transparent`
+                      : `bg-stripe`
                   }
                 `}
               >
