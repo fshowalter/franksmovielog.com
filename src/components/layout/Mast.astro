@@ -9,9 +9,11 @@ import SiteNav from "./SiteNav.astro";
 type Props = {
   hasBackdrop: boolean;
   hideLogo: boolean;
+  /** Pins the mast, filling its background as the hero scrolls away. Leave off for pages with their own sticky bar. */
+  isPinned?: boolean;
 };
 
-const { hasBackdrop, hideLogo } = Astro.props;
+const { hasBackdrop, hideLogo, isPinned = false } = Astro.props;
 ---
 
 <header
@@ -26,9 +28,17 @@ const { hasBackdrop, hideLogo } = Astro.props;
     hasBackdrop
       ? `absolute [--mast-color:#fff]`
       : `static [--mast-color:var(--color-default)]`,
+    isPinned &&
+      `
+        supports-[animation-timeline:view()]:fixed
+        supports-[animation-timeline:view()]:inset-x-0
+        supports-[animation-timeline:view()]:top-0
+        supports-[animation-timeline:view()]:mast-fill
+      `,
   ]}
+  data-mast-pinned={isPinned}
 >
-  {hideLogo ? <div /> : <Logo dropShadow={hasBackdrop} />}
+  {hideLogo ? <div /> : <Logo dropShadow={hasBackdrop} fadeScrim={isPinned} />}
   <div class="flex items-center">
     <nav
       class={`
@@ -50,6 +60,8 @@ const { hasBackdrop, hideLogo } = Astro.props;
                     after:absolute after:top-0 after:left-0 after:size-full
                     after:bg-[rgba(0,0,0,.9)] after:blur-3xl
                   `,
+                isPinned &&
+                  `supports-[animation-timeline:view()]:after:mast-scrim-fade`,
               ]}
             >
               <a

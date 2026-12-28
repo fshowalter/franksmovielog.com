@@ -104,6 +104,22 @@
     filter: var(--image-filter);
   }
 
+  @supports (animation-timeline: view()) {
+    :root:has([data-mast-pinned]) {
+      /* Mast height. Keeps anchor targets out from under the pinned mast. */
+      scroll-padding-top: 80px;
+      timeline-scope: --hero;
+
+      @media (width >= theme(--breakpoint-tablet)) {
+        scroll-padding-top: 96px;
+      }
+
+      @media (width >= theme(--breakpoint-laptop)) {
+        scroll-padding-top: 112px;
+      }
+    }
+  }
+
   @media (prefers-contrast: more) {
     :root {
       --color-accent: #986d00;
@@ -183,6 +199,55 @@
     transparent
   );
   opacity: 0.33;
+}
+
+/*
+ * Exposes the hero's exit from the viewport to the mast, which isn't a
+ * descendant. The inset stops scroll-padding from offsetting the timeline.
+ */
+@utility hero-timeline {
+  view-timeline: --hero block;
+  view-timeline-inset: 0;
+}
+
+/*
+ * Fills in the pinned mast's background as the hero scrolls away. It's opaque by
+ * the time the hero's title would pass underneath. Only use these behind a
+ * supports-[animation-timeline:view()] variant.
+ *
+ * Don't use the animation shorthand here. The production minifier merges
+ * animation-timeline into it, which browsers reject.
+ */
+@utility mast-fill {
+  animation-fill-mode: both;
+  animation-name: mast-fill;
+  animation-range: exit 10% exit 50%;
+  animation-timeline: --hero;
+  animation-timing-function: linear;
+}
+
+@utility mast-scrim-fade {
+  animation-fill-mode: both;
+  animation-name: mast-scrim-fade;
+  animation-range: exit 10% exit 50%;
+  animation-timeline: --hero;
+  animation-timing-function: linear;
+}
+
+@keyframes mast-fill {
+  from {
+    background-color: transparent;
+  }
+
+  to {
+    background-color: var(--background-color-footer);
+  }
+}
+
+@keyframes mast-scrim-fade {
+  to {
+    opacity: 0;
+  }
 }
 
 @utility leading-normal {
