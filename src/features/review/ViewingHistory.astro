@@ -25,7 +25,7 @@ const viewings = await getEntries(reviewedTitle.viewings);
 viewings.sort((a, b) => b.id.localeCompare(a.id));
 ---
 
-<aside class="w-full max-w-popout">
+<aside class="w-full max-w-popout" id="viewing-history">
   <SubHeading class="text-center shadow-bottom" level="h2">
     Viewing History
   </SubHeading>
