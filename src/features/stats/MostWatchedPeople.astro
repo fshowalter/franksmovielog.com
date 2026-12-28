@@ -72,16 +72,16 @@ const { header, values } = Astro.props;
                     class={`
                       group/list-item relative mt-1 flex w-full
                       safari-border-radius-fix cursor-pointer list-none
-                      items-center gap-x-[5%] border-transparent bg-default
-                      px-container py-3
+                      items-center gap-x-[5%] rounded-t border-x border-t
+                      border-transparent bg-default px-container py-3
                       group-open/person:z-above group-open/person:-mb-px
-                      group-open/person:border-default
+                      group-open/person:border-accent
                       group-open/person:bg-subtle
                       in-[li:first-child]:mt-0
                       motion-safe:[transition:margin_0s_300ms,border-color_0s_300ms,z-index_0s_300ms]
                       motion-safe:group-open/person:[transition:none]
-                      tablet:mt-0 tablet:flex-col tablet:border-x
-                      tablet:border-t tablet:bg-subtle tablet:px-0 tablet:py-6
+                      tablet:mt-0 tablet:flex-col tablet:bg-subtle tablet:px-0
+                      tablet:py-6
                       tablet:group-open/person:bg-stripe
                       tablet:hover:z-above tablet:hover:bg-default
                       tablet:hover:drop-shadow-2xl
@@ -92,16 +92,22 @@ const { header, values } = Astro.props;
                     `}
                   >
                     {avatarImageProps ? (
-                      <div class={`relative rounded-full`}>
+                      <div
+                        class={`
+                          relative w-1/4 rounded-full p-1
+                          tablet:w-auto tablet:p-0
+                        `}
+                      >
                         <div
                           class={`
-                            relative w-16 shrink-0 self-start overflow-hidden
-                            rounded-full border-default shadow-all duration-500
+                            relative max-w-[120px] shrink-0 self-start
+                            overflow-hidden rounded-full border-default
+                            shadow-all duration-500
                             after:absolute after:top-0 after:left-0
                             after:z-above after:size-full after:bg-default
                             after:opacity-25 after:transition-all
                             after:duration-500
-                            tablet:w-full tablet:max-w-[120px] tablet:border
+                            tablet:w-full tablet:border
                             tablet:group-hover/list-item:after:opacity-0
                             tablet-landscape:max-w-[125px]
                           `}
@@ -123,9 +129,9 @@ const { header, values } = Astro.props;
                     ) : (
                       <div
                         class={`
-                          w-16 safari-border-radius-fix overflow-hidden
-                          rounded-full
-                          tablet:w-full tablet:max-w-[120px]
+                          w-1/4 max-w-[120px] safari-border-radius-fix
+                          overflow-hidden rounded-full p-1
+                          tablet:w-full tablet:p-0
                           tablet-landscape:max-w-[125px]
                         `}
                       >
@@ -167,8 +173,8 @@ const { header, values } = Astro.props;
                   <div class="min-h-0">
                     <div
                       class={`
-                        w-full bg-subtle p-1
-                        tablet:rounded-md tablet:border tablet:border-default
+                        w-full border border-accent bg-subtle p-1
+                        tablet:rounded-md tablet:rounded-tr-none
                         tablet:bg-stripe tablet:p-0
                       `}
                     >
@@ -218,26 +224,14 @@ const { header, values } = Astro.props;
                           <a
                             class={`
                               group/all-reviews mx-auto w-full max-w-button
-                              transform-gpu rounded-md bg-default pt-5 pb-4
-                              text-center font-sans text-sm font-bold
+                              transform-gpu rounded-md border border-accent pt-5
+                              pb-4 text-center font-sans text-sm font-bold
                               tracking-wide text-accent uppercase transition-all
                               hover:scale-105 hover:bg-accent hover:text-white
                             `}
                             href={`/cast-and-crew/${person.slug}/`}
                           >
-                            <span
-                              class={`
-                                relative inline-block pb-1
-                                after:absolute after:bottom-0 after:left-0
-                                after:h-0.5 after:w-full after:origin-center
-                                after:scale-x-0 after:transform-gpu
-                                after:bg-white after:transition-transform
-                                after:duration-500
-                                group-hover/all-reviews:after:scale-x-100
-                              `}
-                            >
-                              All {person.name} Reviews
-                            </span>
+                            All {person.name} Reviews
                           </a>
                         </div>
                       )}
