@@ -55,7 +55,11 @@ const { header, values } = Astro.props;
                     Animating a grid row from 0fr to 1fr gives a height: auto
                     transition without interpolate-size. The clip-path contains
                     the content mid-transition, then loosens so poster hover
-                    effects aren't cut off. */}
+                    effects aren't cut off.
+
+                    Only opening animates. Safari drops the panel's space
+                    immediately when content-visibility is transitioned, so a
+                    closing animation doesn't work there. */}
                 <details
                   class={`
                     group/person contents
@@ -64,8 +68,7 @@ const { header, values } = Astro.props;
                     details-content:[clip-path:inset(0)]
                     open:details-content:grid-rows-[1fr]
                     open:details-content:[clip-path:inset(-4rem)]
-                    motion-safe:details-content:[transition:grid-template-rows_300ms,content-visibility_300ms_allow-discrete,clip-path_0s]
-                    motion-safe:open:details-content:[transition:grid-template-rows_300ms,content-visibility_300ms_allow-discrete,clip-path_0s_300ms]
+                    motion-safe:open:details-content:[transition:grid-template-rows_300ms,clip-path_0s_300ms]
                   `}
                   name={header}
                 >
@@ -79,8 +82,6 @@ const { header, values } = Astro.props;
                       group-open/person:border-accent
                       group-open/person:bg-subtle
                       in-[li:first-child]:mt-0
-                      motion-safe:[transition:margin_0s_300ms,border-color_0s_300ms,z-index_0s_300ms]
-                      motion-safe:group-open/person:[transition:none]
                       tablet:mt-0 tablet:flex-col tablet:bg-subtle tablet:px-0
                       tablet:py-6
                       tablet:group-open/person:bg-stripe
@@ -88,7 +89,6 @@ const { header, values } = Astro.props;
                       tablet:hover:drop-shadow-2xl
                       tablet:hover:group-open/person:bg-stripe
                       tablet:group-open/person:hover:drop-shadow-none
-                      motion-safe:tablet:hover:group-not-open/person:[transition:margin_0s_300ms,border-color_0s_300ms]
                       [&::-webkit-details-marker]:hidden
                     `}
                   >
@@ -175,8 +175,8 @@ const { header, values } = Astro.props;
                     <div
                       class={`
                         w-full border border-accent bg-subtle p-1
-                        tablet:rounded-md tablet:rounded-tr-none
-                        tablet:bg-stripe tablet:p-0
+                        tablet:rounded-md tablet:rounded-t-none tablet:bg-stripe
+                        tablet:p-0
                       `}
                     >
                       <PosterList className="">
