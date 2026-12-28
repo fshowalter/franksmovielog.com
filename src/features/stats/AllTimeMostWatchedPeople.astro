@@ -64,15 +64,21 @@ const { header, values } = Astro.props;
                 `}
               >
                 {avatarImageProps ? (
-                  <div class={`relative rounded-full`}>
+                  <div
+                    class={`
+                      relative w-1/4 rounded-full p-1
+                      tablet:w-auto tablet:p-0
+                    `}
+                  >
                     <div
                       class={`
-                        relative w-16 shrink-0 self-start overflow-hidden
-                        rounded-full border-default shadow-all duration-500
+                        relative max-w-[120px] shrink-0 self-start
+                        overflow-hidden rounded-full border-default shadow-all
+                        duration-500
                         after:absolute after:top-0 after:left-0 after:z-above
                         after:size-full after:bg-default after:opacity-25
                         after:transition-all after:duration-500
-                        tablet:w-full tablet:max-w-[120px] tablet:border
+                        tablet:w-full tablet:border
                         tablet:group-has-[a:hover]/list-item:after:opacity-0
                         tablet-landscape:max-w-[125px]
                       `}
@@ -94,8 +100,9 @@ const { header, values } = Astro.props;
                 ) : (
                   <div
                     class={`
-                      w-16 safari-border-radius-fix overflow-hidden rounded-full
-                      tablet:w-full tablet:max-w-[120px]
+                      w-16 max-w-[120px] safari-border-radius-fix
+                      overflow-hidden rounded-full
+                      tablet:w-full
                       tablet-landscape:max-w-[125px]
                     `}
                   >
