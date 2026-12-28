@@ -1,4 +1,6 @@
 ---
+import { getFluidWidthPosterImageProps } from "~/assets/posters";
+
 type Props = {
   class?: string;
   dropShadow?: boolean;
@@ -12,6 +14,8 @@ const {
   isGlobal = false,
   variant = "button",
 } = Astro.props;
+
+const defaultPoster = await getFluidWidthPosterImageProps();
 
 const dataProperties = isGlobal ? { "data-global": true } : {};
 ---
@@ -279,7 +283,43 @@ const dataProperties = isGlobal ? { "data-global": true } : {};
             href=""
           ></a>
         </h3>
-        <p class="text-base text-default" data-field="excerpt"></p>
+        <p class="text-base text-muted" data-field="excerpt"></p>
+      </div>
+    </li>
+  </template>
+
+  {/* Title with no review; filled by cloneUnreviewedResult() */}
+  <template data-unreviewed-item>
+    <li
+      class={`
+        relative mb-1 flex gap-x-6 bg-default px-[8%] py-6
+        tablet:px-6
+        laptop:px-8
+      `}
+    >
+      <div
+        class={`
+          relative w-1/4 max-w-[250px] shrink-0 self-start overflow-hidden
+          rounded-sm shadow-all
+          after:absolute after:top-0 after:left-0 after:z-above after:size-full
+          after:bg-default after:opacity-15
+        `}
+      >
+        <img
+          alt=""
+          class="aspect-poster w-full object-cover"
+          loading="lazy"
+          src={defaultPoster.src}
+        />
+      </div>
+      <div class="min-w-0 flex-1">
+        <h3 class={`mb-2 font-serif text-md/6 font-semibold text-subtle`}>
+          <span data-field="title"></span>{" "}
+          <span class="font-sans text-xs font-light" data-field="year"></span>
+        </h3>
+        <p class="font-sans text-sm text-subtle">
+          Last watched <span data-field="last-watched"></span>.
+        </p>
       </div>
     </li>
   </template>
