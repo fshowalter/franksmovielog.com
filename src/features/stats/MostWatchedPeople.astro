@@ -55,17 +55,35 @@ const { header, values } = Astro.props;
                     Animating a grid row from 0fr to 1fr gives a height: auto
                     transition without interpolate-size. The clip-path contains
                     the content mid-transition, then loosens so poster hover
-                    effects aren't cut off. */}
+                    effects aren't cut off.
+
+                    The border is an inset outline on ::details-content so its
+                    bottom edge follows the panel as it closes. A real border
+                    would stop the panel from shrinking to nothing. The
+                    negative z-index keeps the content from covering it.
+
+                    Safari collapses the panel's space as soon as it closes if
+                    content-visibility changes, skipping the animation. There,
+                    hide the closed content with visibility instead. The
+                    @supports test only matches WebKit. */}
                 <details
                   class={`
                     group/person contents
                     details-content:col-span-full details-content:grid
-                    details-content:grid-rows-[0fr]
+                    details-content:grid-rows-[0fr] details-content:bg-subtle
+                    details-content:outline-1 details-content:-outline-offset-1
+                    details-content:outline-accent
                     details-content:[clip-path:inset(0)]
                     open:details-content:grid-rows-[1fr]
                     open:details-content:[clip-path:inset(-4rem)]
-                    motion-safe:details-content:[transition:grid-template-rows_300ms,content-visibility_300ms_allow-discrete,clip-path_0s]
-                    motion-safe:open:details-content:[transition:grid-template-rows_300ms,content-visibility_300ms_allow-discrete,clip-path_0s_300ms]
+                    supports-[font:-apple-system-body]:details-content:invisible
+                    supports-[font:-apple-system-body]:details-content:[content-visibility:visible]
+                    supports-[font:-apple-system-body]:open:details-content:visible
+                    motion-safe:details-content:[transition:grid-template-rows_300ms,content-visibility_300ms_allow-discrete,visibility_300ms,clip-path_0s]
+                    motion-safe:open:details-content:[transition:grid-template-rows_300ms,content-visibility_300ms_allow-discrete,visibility_300ms,clip-path_0s_300ms]
+                    tablet:details-content:rounded-md
+                    tablet:details-content:rounded-t-none
+                    tablet:details-content:bg-stripe
                   `}
                   name={header}
                 >
@@ -79,7 +97,7 @@ const { header, values } = Astro.props;
                       group-open/person:border-accent
                       group-open/person:bg-subtle
                       in-[li:first-child]:mt-0
-                      motion-safe:[transition:margin_0s_300ms,border-color_0s_300ms,z-index_0s_300ms]
+                      motion-safe:[transition:margin_0s_300ms,border-color_0s_300ms,z-index_0s_300ms_allow-discrete]
                       motion-safe:group-open/person:[transition:none]
                       tablet:mt-0 tablet:flex-col tablet:bg-subtle tablet:px-0
                       tablet:py-6
@@ -171,12 +189,11 @@ const { header, values } = Astro.props;
                       </span>
                     </div>
                   </summary>
-                  <div class="min-h-0">
+                  <div class="relative z-behind min-h-0">
                     <div
                       class={`
-                        w-full border border-accent bg-subtle p-1
-                        tablet:rounded-md tablet:rounded-tr-none
-                        tablet:bg-stripe tablet:p-0
+                        w-full border border-transparent p-1
+                        tablet:p-0
                       `}
                     >
                       <PosterList className="">
