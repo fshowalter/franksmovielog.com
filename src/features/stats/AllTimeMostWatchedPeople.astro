@@ -13,7 +13,7 @@ const { header, values } = Astro.props;
 ---
 
 {values.length > 0 && (
-  <section class={`mx-auto w-full max-w-[776px]`}>
+  <section class={`mx-auto w-full max-w-[768px]`}>
     <h2
       class={`
         px-container py-4 text-xl font-medium
@@ -49,8 +49,7 @@ const { header, values } = Astro.props;
                   duration-500
                   tablet:aspect-square tablet:w-full tablet:flex-col
                   tablet:justify-start tablet:rounded-lg tablet:bg-[unset]
-                  tablet:p-6
-                  desktop:p-7
+                  tablet:px-2
                   ${
                     person.slug
                       ? `
