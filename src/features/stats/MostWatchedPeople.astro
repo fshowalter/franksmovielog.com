@@ -4,7 +4,6 @@ import type { MostWatchedPerson } from "~/collections/stats";
 import { getFluidWidthAvatarImageProps } from "~/assets/avatars";
 import { getFluidWidthPosterImageProps } from "~/assets/posters";
 import { ListItemMediumAndVenue } from "~/components/list-item-medium-and-venue/ListItemMediumAndVenue";
-import { ListItemName } from "~/components/list-item-name/ListItemName";
 import { ListItemReviewDate } from "~/components/list-item-review-date/ListItemReviewDate";
 import { ListItemTitle } from "~/components/list-item-title/ListItemTitle";
 import { PosterList } from "~/components/poster-list/PosterList";
@@ -20,7 +19,7 @@ const { header, values } = Astro.props;
 ---
 
 {values.length > 0 && (
-  <section class={`mx-auto w-full max-w-[960px] pb-8`}>
+  <section class={`mx-auto w-full max-w-[780px] pb-8`}>
     <h2
       class={`
         px-container py-4 text-xl font-medium
@@ -30,146 +29,226 @@ const { header, values } = Astro.props;
     >
       {header}
     </h2>
-    <ol class={`w-full`}>
-      {await Promise.all(
-        values.map(async (person) => {
-          const avatarImageProps = await getFluidWidthAvatarImageProps(
-            person.slug,
-            140,
-          );
-          return (
-            <li
-              class={`
-                group/avatar-list-item relative mb-1 flex w-full bg-default
-                px-container py-3
-                tablet:py-6
-                laptop:px-9
-              `}
-            >
-              {avatarImageProps ? (
-                <div
+    <div class="@container/avatar-list">
+      <ol
+        class={`
+          auto-cols-auto [--avatar-list-item-width:50%]
+          tablet:grid tablet:grid-flow-row-dense
+          @min-[calc((156px*3)+1px)]/avatar-list:grid-cols-3
+          @min-[calc((176px*4)+1px)]/avatar-list:grid-cols-4
+        `}
+      >
+        {await Promise.all(
+          values.map(async (person) => {
+            const avatarImageProps = await getFluidWidthAvatarImageProps(
+              person.slug,
+              140,
+            );
+            return (
+              <li class="contents">
+                {/* The details box is removed with display: contents so the summary
+                    and ::details-content become items of the outer grid, letting
+                    the viewings span every column. Don't hide the closed content
+                    with display: none; that breaks find-in-page.
+
+                    Animating a grid row from 0fr to 1fr gives a height: auto
+                    transition without interpolate-size. The clip-path contains
+                    the content mid-transition, then loosens so poster hover
+                    effects aren't cut off. */}
+                <details
                   class={`
-                    relative max-w-20 rounded-full
-                    tablet:w-1/6
+                    group/person contents
+                    details-content:col-span-full details-content:grid
+                    details-content:grid-rows-[0fr]
+                    details-content:[clip-path:inset(0)]
+                    open:details-content:grid-rows-[1fr]
+                    open:details-content:[clip-path:inset(-4rem)]
+                    motion-safe:details-content:[transition:grid-template-rows_300ms,content-visibility_300ms_allow-discrete,clip-path_0s]
+                    motion-safe:open:details-content:[transition:grid-template-rows_300ms,content-visibility_300ms_allow-discrete,clip-path_0s_300ms]
                   `}
+                  name={header}
                 >
-                  <div
+                  <summary
                     class={`
-                      relative w-16 max-w-20 shrink-0 self-start overflow-hidden
-                      rounded-full shadow-all duration-500
-                      after:absolute after:top-0 after:left-0 after:z-above
-                      after:size-full after:bg-default after:opacity-25
-                      after:transition-all after:duration-500
-                      tablet:w-full
-                      tablet:group-has-[a[data-name]:hover]/avatar-list-item:scale-110
-                      tablet:group-has-[a[data-name]:hover]/avatar-list-item:drop-shadow-md/20
-                      tablet:group-has-[a[data-name]:hover]/avatar-list-item:after:opacity-0
+                      group/list-item relative mt-1 flex w-full
+                      safari-border-radius-fix cursor-pointer list-none
+                      items-center gap-x-[5%] border-transparent bg-default
+                      px-container py-3
+                      group-open/person:z-above group-open/person:-mb-px
+                      group-open/person:border-default
+                      group-open/person:bg-subtle
+                      in-[li:first-child]:mt-0
+                      motion-safe:[transition:margin_0s_300ms,border-color_0s_300ms,z-index_0s_300ms]
+                      motion-safe:group-open/person:[transition:none]
+                      tablet:mt-0 tablet:flex-col tablet:border-x
+                      tablet:border-t tablet:bg-subtle tablet:px-0 tablet:py-6
+                      tablet:group-open/person:bg-stripe
+                      tablet:hover:z-above tablet:hover:bg-default
+                      tablet:hover:drop-shadow-2xl
+                      tablet:hover:group-open/person:bg-stripe
+                      tablet:group-open/person:hover:drop-shadow-none
+                      motion-safe:tablet:hover:group-not-open/person:[transition:margin_0s_300ms,border-color_0s_300ms]
+                      [&::-webkit-details-marker]:hidden
                     `}
                   >
-                    <img
-                      alt=""
-                      {...avatarImageProps}
+                    {avatarImageProps ? (
+                      <div class={`relative rounded-full`}>
+                        <div
+                          class={`
+                            relative w-16 shrink-0 self-start overflow-hidden
+                            rounded-full border-default shadow-all duration-500
+                            after:absolute after:top-0 after:left-0
+                            after:z-above after:size-full after:bg-default
+                            after:opacity-25 after:transition-all
+                            after:duration-500
+                            tablet:w-full tablet:max-w-[120px] tablet:border
+                            tablet:group-hover/list-item:after:opacity-0
+                            tablet-landscape:max-w-[125px]
+                          `}
+                        >
+                          <img
+                            alt=""
+                            {...avatarImageProps}
+                            class={`
+                              w-full rotate-[0.02deg] transform-gpu
+                              transition-transform duration-500
+                              tablet:group-hover/list-item:scale-110
+                            `}
+                            decoding="async"
+                            loading="lazy"
+                            sizes="auto"
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <div
+                        class={`
+                          w-16 safari-border-radius-fix overflow-hidden
+                          rounded-full
+                          tablet:w-full tablet:max-w-[120px]
+                          tablet-landscape:max-w-[125px]
+                        `}
+                      >
+                        <svg
+                          fill="var(--border-color-slight)"
+                          viewBox="0 0 32 32"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path d="M27,24.23669V27a1,1,0,0,1-1,1H5a1,1,0,0,1-1-1V24.23669a1.57806,1.57806,0,0,1,.93115-1.36462L10.0672,20.167A5.02379,5.02379,0,0,0,14.55273,23h1.89454a5.02336,5.02336,0,0,0,4.48535-2.83313l5.13623,2.7052A1.57806,1.57806,0,0,1,27,24.23669ZM9.64478,14.12573a2.99143,2.99143,0,0,0,1.31073,1.462l.66583,3.05176A2.99994,2.99994,0,0,0,14.55237,21h1.89526a2.99994,2.99994,0,0,0,2.931-2.36047l.66583-3.05176a2.99115,2.99115,0,0,0,1.31073-1.462l.28-.75146A1.2749,1.2749,0,0,0,21,11.62988V9c0-3-2-5-5.5-5S10,6,10,9v2.62988a1.2749,1.2749,0,0,0-.63519,1.74439Z" />
+                        </svg>
+                      </div>
+                    )}
+                    <div
                       class={`
-                        w-full rotate-[0.02deg] transform-gpu
-                        transition-transform duration-500
-                        tablet:group-has-[a:hover]/list-item:scale-105
-                      `}
-                      decoding="async"
-                      loading="lazy"
-                      sizes="auto"
-                    />
-                  </div>
-                </div>
-              ) : (
-                <div
-                  class={`
-                    w-16 max-w-20 shrink-0 safari-border-radius-fix
-                    overflow-hidden rounded-full
-                    tablet:w-1/6
-                  `}
-                >
-                  <svg
-                    fill="var(--border-color-slight)"
-                    viewBox="0 0 32 32"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path d="M27,24.23669V27a1,1,0,0,1-1,1H5a1,1,0,0,1-1-1V24.23669a1.57806,1.57806,0,0,1,.93115-1.36462L10.0672,20.167A5.02379,5.02379,0,0,0,14.55273,23h1.89454a5.02336,5.02336,0,0,0,4.48535-2.83313l5.13623,2.7052A1.57806,1.57806,0,0,1,27,24.23669ZM9.64478,14.12573a2.99143,2.99143,0,0,0,1.31073,1.462l.66583,3.05176A2.99994,2.99994,0,0,0,14.55237,21h1.89526a2.99994,2.99994,0,0,0,2.931-2.36047l.66583-3.05176a2.99115,2.99115,0,0,0,1.31073-1.462l.28-.75146A1.2749,1.2749,0,0,0,21,11.62988V9c0-3-2-5-5.5-5S10,6,10,9v2.62988a1.2749,1.2749,0,0,0-.63519,1.74439Z" />
-                  </svg>
-                </div>
-              )}
-              <div class={`w-full pl-4`}>
-                <div class="relative mb-0.5 inline-block">
-                  {person.slug ? (
-                    <ListItemName
-                      href={`/cast-and-crew/${person.slug}/`}
-                      name={person.name}
-                    />
-                  ) : (
-                    <span
-                      class={`inline-block text-base/6 font-normal text-muted`}
-                    >
-                      {person.name}
-                    </span>
-                  )}
-                </div>
-                <div class={`col-span-2 row-start-2`}>
-                  <details
-                    class={`
-                      rounded-md bg-subtle px-2
-                      open:pb-2
-                    `}
-                  >
-                    <summary
-                      class={`
-                        cursor-pointer rounded-sm py-1 font-sans text-sm
-                        font-normal tracking-prose text-subtle
+                        flex flex-col justify-center
+                        tablet:mt-2 tablet:w-full tablet:text-center
                       `}
                     >
-                      {person.viewings.length} Viewings
-                    </summary>
-                    <PosterList className="bg-subtle">
-                      {await Promise.all(
-                        person.viewings.map(async (viewing) => {
-                          const posterImageProps =
-                            await getFluidWidthPosterImageProps(
-                              viewing.reviewSlug,
-                            );
-                          return (
-                            <PosterListItem
-                              hasReview={Boolean(viewing.reviewSlug)}
-                              posterImageProps={posterImageProps}
-                            >
-                              <div
-                                class={`
-                                  flex grow flex-col items-start gap-y-1
-                                  tablet:mt-2 tablet:w-full tablet:px-1
-                                `}
+                      <span
+                        class={`
+                          leading-normal text-base font-medium text-default
+                          transition-colors duration-500
+                          group-hover/list-item:text-accent
+                        `}
+                      >
+                        {person.name}
+                      </span>
+                      <span
+                        class={`
+                          mt-0.5 font-sans text-[13px] font-normal
+                          tracking-prose text-nowrap text-subtle
+                          tablet:text-sm
+                        `}
+                      >
+                        {person.viewings.length} Viewings
+                      </span>
+                    </div>
+                  </summary>
+                  <div class="min-h-0">
+                    <div
+                      class={`
+                        w-full bg-subtle p-1
+                        tablet:rounded-md tablet:border tablet:border-default
+                        tablet:bg-stripe tablet:p-0
+                      `}
+                    >
+                      <PosterList className="">
+                        {await Promise.all(
+                          person.viewings.map(async (viewing) => {
+                            const posterImageProps =
+                              await getFluidWidthPosterImageProps(
+                                viewing.reviewSlug,
+                              );
+                            return (
+                              <PosterListItem
+                                hasReview={Boolean(viewing.reviewSlug)}
+                                posterImageProps={posterImageProps}
                               >
-                                <ListItemTitle
-                                  reviewSlug={viewing.reviewSlug}
-                                  title={viewing.title}
-                                  year={viewing.releaseYear}
-                                />
-                                <ListItemReviewDate
-                                  displayDate={toDisplayDate(viewing.date)}
-                                />
-                                <ListItemMediumAndVenue
-                                  medium={viewing.medium}
-                                  venue={viewing.venue}
-                                />
-                              </div>
-                            </PosterListItem>
-                          );
-                        }),
+                                <div
+                                  class={`
+                                    flex grow flex-col items-start gap-y-1
+                                    tablet:mt-2 tablet:w-full tablet:px-1
+                                  `}
+                                >
+                                  <ListItemTitle
+                                    reviewSlug={viewing.reviewSlug}
+                                    title={viewing.title}
+                                    year={viewing.releaseYear}
+                                  />
+                                  <ListItemReviewDate
+                                    displayDate={toDisplayDate(viewing.date)}
+                                  />
+                                  <ListItemMediumAndVenue
+                                    medium={viewing.medium}
+                                    venue={viewing.venue}
+                                  />
+                                </div>
+                              </PosterListItem>
+                            );
+                          }),
+                        )}
+                      </PosterList>
+                      {person.slug && (
+                        <div
+                          class={`
+                            flex px-container py-10
+                            has-[a:hover]:drop-shadow-lg
+                          `}
+                        >
+                          <a
+                            class={`
+                              group/all-reviews mx-auto w-full max-w-button
+                              transform-gpu rounded-md bg-default pt-5 pb-4
+                              text-center font-sans text-sm font-bold
+                              tracking-wide text-accent uppercase transition-all
+                              hover:scale-105 hover:bg-accent hover:text-white
+                            `}
+                            href={`/cast-and-crew/${person.slug}/`}
+                          >
+                            <span
+                              class={`
+                                relative inline-block pb-1
+                                after:absolute after:bottom-0 after:left-0
+                                after:h-0.5 after:w-full after:origin-center
+                                after:scale-x-0 after:transform-gpu
+                                after:bg-white after:transition-transform
+                                after:duration-500
+                                group-hover/all-reviews:after:scale-x-100
+                              `}
+                            >
+                              All {person.name} Reviews
+                            </span>
+                          </a>
+                        </div>
                       )}
-                    </PosterList>
-                  </details>
-                </div>
-              </div>
-            </li>
-          );
-        }),
-      )}
-    </ol>
+                    </div>
+                  </div>
+                </details>
+              </li>
+            );
+          }),
+        )}
+      </ol>
+    </div>
   </section>
 )}
