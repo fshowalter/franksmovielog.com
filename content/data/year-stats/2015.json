@@ -689,6 +689,52 @@
           "venue": null
         }
       ]
+    },
+    {
+      "name": "Tom Hardy",
+      "count": 2,
+      "slug": null,
+      "viewings": [
+        {
+          "title": "Locke",
+          "releaseYear": "2013",
+          "reviewSlug": "locke-2013",
+          "date": "2015-01-03",
+          "medium": "Amazon",
+          "venue": null
+        },
+        {
+          "title": "Mad Max: Fury Road",
+          "releaseYear": "2015",
+          "reviewSlug": null,
+          "date": "2015-05-21",
+          "medium": null,
+          "venue": "Alamo Drafthouse Cinema - One Loudoun"
+        }
+      ]
+    },
+    {
+      "name": "Andrew Scott",
+      "count": 2,
+      "slug": null,
+      "viewings": [
+        {
+          "title": "Locke",
+          "releaseYear": "2013",
+          "reviewSlug": "locke-2013",
+          "date": "2015-01-03",
+          "medium": "Amazon",
+          "venue": null
+        },
+        {
+          "title": "Spectre",
+          "releaseYear": "2015",
+          "reviewSlug": null,
+          "date": "2015-11-19",
+          "medium": null,
+          "venue": "Angelika Film Center Mosaic"
+        }
+      ]
     }
   ],
   "mostWatchedWriters": [
@@ -927,6 +973,52 @@
           "date": "2015-11-05",
           "medium": "35mm",
           "venue": "AFI Silver"
+        }
+      ]
+    },
+    {
+      "name": "Clark Ashton Smith",
+      "count": 2,
+      "slug": null,
+      "viewings": [
+        {
+          "title": "The Beyond",
+          "releaseYear": "1981",
+          "reviewSlug": "the-beyond-1981",
+          "date": "2015-06-23",
+          "medium": "35mm",
+          "venue": "Alamo Drafthouse Cinema - Winchester"
+        },
+        {
+          "title": "The Beyond",
+          "releaseYear": "1981",
+          "reviewSlug": "the-beyond-1981",
+          "date": "2015-11-05",
+          "medium": "35mm",
+          "venue": "AFI Silver"
+        }
+      ]
+    },
+    {
+      "name": "Dario Argento",
+      "count": 2,
+      "slug": "dario-argento",
+      "viewings": [
+        {
+          "title": "Two Evil Eyes",
+          "releaseYear": "1990",
+          "reviewSlug": "two-evil-eyes-1990",
+          "date": "2015-08-08",
+          "medium": "Shudder",
+          "venue": null
+        },
+        {
+          "title": "Demons",
+          "releaseYear": "1985",
+          "reviewSlug": null,
+          "date": "2015-10-31",
+          "medium": "Shudder",
+          "venue": null
         }
       ]
     }

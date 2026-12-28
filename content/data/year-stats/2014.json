@@ -600,6 +600,60 @@
           "venue": "Alamo Drafthouse Cinema - One Loudoun"
         }
       ]
+    },
+    {
+      "name": "Philip Seymour Hoffman",
+      "count": 3,
+      "slug": null,
+      "viewings": [
+        {
+          "title": "The Master",
+          "releaseYear": "2012",
+          "reviewSlug": null,
+          "date": "2014-08-16",
+          "medium": "Netflix",
+          "venue": null
+        },
+        {
+          "title": "A Most Wanted Man",
+          "releaseYear": "2014",
+          "reviewSlug": null,
+          "date": "2014-09-11",
+          "medium": null,
+          "venue": "Alamo Drafthouse Cinema - One Loudoun"
+        },
+        {
+          "title": "The Hunger Games: Mockingjay - Part 1",
+          "releaseYear": "2014",
+          "reviewSlug": "the-hunger-games-mockingjay-part-1-2014",
+          "date": "2014-12-03",
+          "medium": null,
+          "venue": "Alamo Drafthouse Cinema - One Loudoun"
+        }
+      ]
+    },
+    {
+      "name": "Bradley Cooper",
+      "count": 2,
+      "slug": null,
+      "viewings": [
+        {
+          "title": "American Hustle",
+          "releaseYear": "2013",
+          "reviewSlug": null,
+          "date": "2014-01-02",
+          "medium": null,
+          "venue": "AMC Tysons Corner 16"
+        },
+        {
+          "title": "Guardians of the Galaxy",
+          "releaseYear": "2014",
+          "reviewSlug": null,
+          "date": "2014-08-07",
+          "medium": null,
+          "venue": "Alamo Drafthouse Cinema - One Loudoun"
+        }
+      ]
     }
   ],
   "mostWatchedWriters": [
@@ -870,6 +924,52 @@
           "date": "2014-03-29",
           "medium": "Blu-ray",
           "venue": null
+        }
+      ]
+    },
+    {
+      "name": "Clive Barker",
+      "count": 2,
+      "slug": "clive-barker",
+      "viewings": [
+        {
+          "title": "Candyman",
+          "releaseYear": "1992",
+          "reviewSlug": null,
+          "date": "2014-05-03",
+          "medium": "Netflix",
+          "venue": null
+        },
+        {
+          "title": "Nightbreed",
+          "releaseYear": "1990",
+          "reviewSlug": null,
+          "date": "2014-12-06",
+          "medium": "Netflix",
+          "venue": null
+        }
+      ]
+    },
+    {
+      "name": "Steven E. de Souza",
+      "count": 2,
+      "slug": null,
+      "viewings": [
+        {
+          "title": "The Running Man",
+          "releaseYear": "1987",
+          "reviewSlug": null,
+          "date": "2014-05-10",
+          "medium": "Netflix",
+          "venue": null
+        },
+        {
+          "title": "Die Hard",
+          "releaseYear": "1988",
+          "reviewSlug": "die-hard-1988",
+          "date": "2014-12-04",
+          "medium": null,
+          "venue": "Alamo Drafthouse Cinema - One Loudoun"
         }
       ]
     }

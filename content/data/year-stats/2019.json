@@ -762,6 +762,84 @@
           "venue": null
         }
       ]
+    },
+    {
+      "name": "Taika Waititi",
+      "count": 4,
+      "slug": null,
+      "viewings": [
+        {
+          "title": "Avengers: Endgame",
+          "releaseYear": "2019",
+          "reviewSlug": "avengers-endgame-2019",
+          "date": "2019-05-13",
+          "medium": null,
+          "venue": "Alamo Drafthouse Cinema - One Loudoun"
+        },
+        {
+          "title": "Avengers: Endgame",
+          "releaseYear": "2019",
+          "reviewSlug": "avengers-endgame-2019",
+          "date": "2019-05-16",
+          "medium": null,
+          "venue": "Alamo Drafthouse Cinema - One Loudoun"
+        },
+        {
+          "title": "Hunt for the Wilderpeople",
+          "releaseYear": "2016",
+          "reviewSlug": null,
+          "date": "2019-05-19",
+          "medium": "Hulu",
+          "venue": null
+        },
+        {
+          "title": "Avengers: Endgame",
+          "releaseYear": "2019",
+          "reviewSlug": "avengers-endgame-2019",
+          "date": "2019-06-03",
+          "medium": null,
+          "venue": "Alamo Drafthouse Cinema - One Loudoun"
+        }
+      ]
+    },
+    {
+      "name": "Vin Diesel",
+      "count": 4,
+      "slug": null,
+      "viewings": [
+        {
+          "title": "Avengers: Endgame",
+          "releaseYear": "2019",
+          "reviewSlug": "avengers-endgame-2019",
+          "date": "2019-05-13",
+          "medium": null,
+          "venue": "Alamo Drafthouse Cinema - One Loudoun"
+        },
+        {
+          "title": "Avengers: Endgame",
+          "releaseYear": "2019",
+          "reviewSlug": "avengers-endgame-2019",
+          "date": "2019-05-16",
+          "medium": null,
+          "venue": "Alamo Drafthouse Cinema - One Loudoun"
+        },
+        {
+          "title": "Avengers: Endgame",
+          "releaseYear": "2019",
+          "reviewSlug": "avengers-endgame-2019",
+          "date": "2019-06-03",
+          "medium": null,
+          "venue": "Alamo Drafthouse Cinema - One Loudoun"
+        },
+        {
+          "title": "The Iron Giant",
+          "releaseYear": "1999",
+          "reviewSlug": null,
+          "date": "2019-08-25",
+          "medium": null,
+          "venue": "Alamo Drafthouse Cinema - One Loudoun"
+        }
+      ]
     }
   ],
   "mostWatchedWriters": [
@@ -1048,6 +1126,52 @@
           "date": "2019-04-27",
           "medium": "Netflix",
           "venue": null
+        }
+      ]
+    },
+    {
+      "name": "Mark Swift",
+      "count": 2,
+      "slug": null,
+      "viewings": [
+        {
+          "title": "Freddy vs. Jason",
+          "releaseYear": "2003",
+          "reviewSlug": "freddy-vs-jason-2003",
+          "date": "2019-04-13",
+          "medium": "Netflix",
+          "venue": null
+        },
+        {
+          "title": "Friday the 13th",
+          "releaseYear": "2009",
+          "reviewSlug": "friday-the-13th-2009",
+          "date": "2019-04-27",
+          "medium": "Netflix",
+          "venue": null
+        }
+      ]
+    },
+    {
+      "name": "Quentin Tarantino",
+      "count": 2,
+      "slug": "quentin-tarantino",
+      "viewings": [
+        {
+          "title": "Once Upon a Time in... Hollywood",
+          "releaseYear": "2019",
+          "reviewSlug": null,
+          "date": "2019-08-22",
+          "medium": "35mm",
+          "venue": "AFI Silver"
+        },
+        {
+          "title": "Once Upon a Time in... Hollywood",
+          "releaseYear": "2019",
+          "reviewSlug": null,
+          "date": "2019-09-09",
+          "medium": null,
+          "venue": "Alamo Drafthouse Cinema - One Loudoun"
         }
       ]
     }
