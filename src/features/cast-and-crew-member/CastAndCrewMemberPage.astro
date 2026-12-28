@@ -47,15 +47,21 @@ const portraitImageProps = await getPortraitImageProps(
   title={`${castAndCrewMember.name} movie reviews`}
 >
   <Mast hasBackdrop={true} hideLogo={false} slot="mast" />
-  <header class:list={[`relative bg-footer text-white`]}>
+  <header class:list={[`@container/hero relative bg-footer text-white`]}>
     {/* The title sits high in this header, so fill the mast within its own height. */}
     <div
       class={`absolute top-0 h-[calc(var(--mast-offset)*2)] w-px hero-timeline`}
     ></div>
+    {/*
+      Keep the image flush left until the space beside it fits the mast's logo
+      (198px) with its 64px padding on both sides. The text is centered in the
+      space that's left, so it doesn't move when the image does.
+    */}
     <div
       class={`
         mx-auto flex w-full flex-wrap items-center justify-center
         tablet:flex-nowrap
+        @min-[calc(1600px+(64px+198px+64px)*2)]/hero:max-w-400
       `}
     >
       <div class=`tablet:w-1/2 max-w-200 w-full aspect-square`>
@@ -71,7 +77,7 @@ const portraitImageProps = await getPortraitImageProps(
       <div
         class:list={[
           `
-            flex max-w-200 shrink-0 grow basis-1/2 flex-col items-center
+            mx-auto flex max-w-200 shrink-0 grow basis-1/2 flex-col items-center
             justify-center px-container pt-8 pb-11
             tablet:pt-20 tablet:pb-25
           `,
