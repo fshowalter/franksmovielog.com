@@ -17,9 +17,9 @@ export function nameSortTests(
   describe("nameSort", () => {
     it("sorts A → Z by sortName", async ({ expect }) => {
       renderItems([
-        { name: "John Ford", sortName: "Ford, John" },
-        { name: "John Huston", sortName: "Huston, John" },
-        { name: "Howard Hawks", sortName: "Hawks, Howard" },
+        { name: "Ford, John", sortName: "Ford, John" },
+        { name: "Huston, John", sortName: "Huston, John" },
+        { name: "Hawks, Howard", sortName: "Hawks, Howard" },
       ]);
 
       const user = getUserWithFakeTimers();
@@ -37,9 +37,9 @@ export function nameSortTests(
 
     it("sorts Z → A by  sortName", async ({ expect }) => {
       renderItems([
-        { name: "John Ford", sortName: "Ford, John" },
-        { name: "John Huston", sortName: "Huston, John" },
-        { name: "Howard Hawks", sortName: "Hawks, Howard" },
+        { name: "Ford, John", sortName: "Ford, John" },
+        { name: "Huston, John", sortName: "Huston, John" },
+        { name: "Hawks, Howard", sortName: "Hawks, Howard" },
       ]);
 
       const user = getUserWithFakeTimers();
