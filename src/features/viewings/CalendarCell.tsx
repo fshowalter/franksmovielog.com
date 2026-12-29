@@ -76,6 +76,7 @@ export function CalendarCell({
                   width: posterWidth,
                   ...viewing.posterSrcProps,
                 }}
+                roundedBorder={true}
               >
                 <div
                   className={`
