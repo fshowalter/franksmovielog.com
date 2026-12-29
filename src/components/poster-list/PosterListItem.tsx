@@ -27,6 +27,7 @@ export function PosterListItem({
           hasReview
             ? `
               bg-default
+              tablet:rounded-lg
               tablet:has-[a:hover]:-translate-y-2
               tablet:has-[a:hover]:bg-default
               tablet:has-[a:hover]:drop-shadow-2xl
