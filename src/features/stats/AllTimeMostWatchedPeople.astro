@@ -48,7 +48,7 @@ const { header, values } = Astro.props;
                   items-center gap-x-[5%] px-container py-4 transition-transform
                   duration-500
                   tablet:aspect-square tablet:w-full tablet:flex-col
-                  tablet:justify-start tablet:rounded-lg tablet:bg-[unset]
+                  tablet:justify-start tablet:rounded-xl tablet:bg-[unset]
                   tablet:px-2
                   ${
                     person.slug
@@ -72,13 +72,12 @@ const { header, values } = Astro.props;
                     <div
                       class={`
                         relative max-w-[120px] shrink-0 self-start
-                        overflow-hidden rounded-full border-subtle/15 shadow-all
-                        transition-all duration-500
+                        overflow-hidden rounded-full shadow-md ring
+                        ring-subtle/25 transition-all duration-500
                         after:absolute after:top-0 after:left-0 after:z-above
                         after:size-full after:bg-default after:opacity-25
                         after:transition-all after:duration-500
-                        tablet:w-full tablet:border
-                        tablet:group-has-[a:hover]/list-item:border-accent
+                        tablet:group-has-[a:hover]/list-item:ring-accent
                         tablet:group-has-[a:hover]/list-item:after:opacity-0
                         tablet-landscape:max-w-[125px]
                       `}
