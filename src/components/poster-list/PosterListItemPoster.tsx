@@ -2,16 +2,18 @@ import type { PosterImageProps } from "~/assets/posters";
 
 export function PosterListItemPoster({
   imageProps,
+  roundedBorder = false,
   sizes,
 }: {
   imageProps: PosterImageProps;
+  roundedBorder?: boolean;
   sizes: string;
 }): React.JSX.Element {
   return (
     <div
       className={`
         relative w-1/4 max-w-[250px] shrink-0 self-start overflow-hidden
-        rounded-md ring ring-subtle/25
+        ${roundedBorder ? "rounded-md ring ring-subtle/25" : ""}
         after:absolute after:top-0 after:left-0 after:z-above after:size-full
         after:overflow-hidden after:rounded-md after:bg-default after:opacity-15
         after:transition-all after:duration-500

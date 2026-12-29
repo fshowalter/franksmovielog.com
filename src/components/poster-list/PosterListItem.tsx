@@ -9,10 +9,12 @@ export function PosterListItem({
   children,
   hasReview = true,
   posterImageProps,
+  roundedBorder = false,
 }: {
   children: React.ReactNode;
   hasReview?: boolean;
   posterImageProps: PosterImageProps;
+  roundedBorder?: boolean;
 }): React.JSX.Element {
   return (
     <li
@@ -36,7 +38,11 @@ export function PosterListItem({
         }
       `}
     >
-      <PosterListItemPoster imageProps={posterImageProps} sizes={posterSizes} />
+      <PosterListItemPoster
+        imageProps={posterImageProps}
+        roundedBorder={roundedBorder}
+        sizes={posterSizes}
+      />
       {children}
     </li>
   );
