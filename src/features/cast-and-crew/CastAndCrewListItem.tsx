@@ -45,7 +45,7 @@ function NameSortListItem({
             text-subtle
           `}
         >
-          {value.reviewCount} Reviews
+          {value.reviewCount} reviews
         </div>
       </div>
     </AvatarListItem>
