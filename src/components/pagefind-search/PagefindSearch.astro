@@ -95,8 +95,7 @@ const dataProperties = isGlobal ? { "data-global": true } : {};
       <button
         class={`
           absolute right-4 z-above mt-5 h-6 cursor-pointer rounded-sm
-          border-none bg-subtle px-2 font-mono text-xs font-light text-muted
-          transition-all
+          border-none bg-subtle px-2 font-sans text-xs text-muted transition-all
           hover:scale-105 hover:bg-accent hover:text-white
           focus:outline-accent
           tablet:right-6
@@ -161,9 +160,11 @@ const dataProperties = isGlobal ? { "data-global": true } : {};
           aria-atomic="true"
           aria-live="polite"
           class={`
-            border-y border-default p-4 font-sans text-xxs font-normal
+            border-y border-default px-[8%] py-4 font-sans text-sm font-normal
             text-subtle
             empty:hidden
+            tablet:px-6
+            laptop:px-8
           `}
           id="search-box-counter"
           role="status"
@@ -192,8 +193,8 @@ const dataProperties = isGlobal ? { "data-global": true } : {};
               <button
                 aria-controls="search-box-results"
                 class={`
-                  mx-auto block h-10 w-full max-w-107.5 cursor-pointer
-                  rounded-sm bg-default font-sans text-xs font-bold text-accent
+                  mx-auto block w-full max-w-107.5 cursor-pointer rounded-sm
+                  bg-default pt-5 pb-4 font-sans text-xs font-bold text-accent
                   uppercase transition-all
                   hover:scale-105 hover:bg-accent hover:text-white
                 `}
@@ -209,18 +210,18 @@ const dataProperties = isGlobal ? { "data-global": true } : {};
       <div
         class={`
           flex flex-none items-center justify-start border-t border-t-default
-          bg-default p-4 font-sans text-xxs font-light tracking-wide text-subtle
-          drop-shadow-2xl
+          bg-default p-4 font-sans text-xxs font-normal tracking-wide
+          text-subtle drop-shadow-2xl
           tablet:px-6
           laptop:block laptop:px-8
         `}
       >
-        <kbd class={`rounded-md bg-default p-2 font-mono text-xs text-subtle`}>
+        <kbd class={`rounded-md bg-default p-2 font-sans text-xs text-subtle`}>
           Tab
         </kbd>{" "}
         to navigate
         <kbd
-          class={`ml-4 rounded-md bg-default p-2 font-mono text-xs text-subtle`}
+          class={`ml-4 rounded-md bg-default p-2 font-sans text-xs text-subtle`}
         >
           ESC
         </kbd>{" "}
@@ -317,7 +318,7 @@ const dataProperties = isGlobal ? { "data-global": true } : {};
           <span data-field="title"></span>{" "}
           <span class="font-sans text-xxs font-light" data-field="year"></span>
         </h3>
-        <p class="font-sans text-[13px] text-subtle">
+        <p class="font-serif text-[15px]/[1.4] text-subtle">
           Last watched <span data-field="last-watched"></span>.
         </p>
       </div>

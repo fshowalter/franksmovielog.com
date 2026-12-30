@@ -10,7 +10,9 @@ export function ListItemTitle({
   year: string;
 }): React.JSX.Element {
   const yearBox = (
-    <span className={`text-xxs/[1] font-light text-subtle`}>{year}</span>
+    <span className={`font-sans text-xxs/[1] font-normal text-subtle`}>
+      {year}
+    </span>
   );
 
   return reviewSlug ? (
