@@ -33,7 +33,7 @@ export function ListItemWatchlistReason({
   return (
     <div
       className={`
-        font-sans text-[12px]/normal font-normal tracking-prose text-subtle
+        font-serif text-sm/[1.4] font-normal tracking-prose text-subtle
       `}
     >
       Because {toSentence(credits)}.
