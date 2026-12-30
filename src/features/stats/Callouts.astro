@@ -31,12 +31,7 @@ const { stats } = Astro.props;
       >
         {stat.value.toLocaleString()}
       </div>{" "}
-      <div
-        class={`
-          font-sans text-xxs/6 font-light text-muted
-          tablet:text-sm
-        `}
-      >
+      <div class={`font-sans text-xs/6 font-normal tracking-prose text-subtle`}>
         {stat.label}
       </div>
     </div>

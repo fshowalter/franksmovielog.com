@@ -49,7 +49,7 @@ export function CalendarCell({
       >
         <span
           className={`
-            mr-2 font-sans text-xs text-subtle uppercase
+            mr-2 font-sans text-xxs text-subtle uppercase
             tablet-landscape:hidden
           `}
         >

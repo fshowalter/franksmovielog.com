@@ -20,8 +20,7 @@ export function CollectionsListItem({
         <ListItemName href={`/collections/${value.slug}/`} name={value.name} />
         <div
           className={`
-            font-sans text-[13px] font-normal tracking-prose text-nowrap
-            text-subtle
+            font-sans text-xs font-normal tracking-prose text-nowrap text-subtle
           `}
         >
           {value.reviewCount} Reviews

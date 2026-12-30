@@ -10,7 +10,7 @@ export function ListItemGenres({
   values: readonly string[];
 }): React.JSX.Element {
   return (
-    <div className={`font-sans text-xs/4 tracking-prose text-subtle`}>
+    <div className={`font-sans text-xxs/4 tracking-prose text-subtle`}>
       {values.map((value, index) => {
         return index === 0 ? (
           <span key={value}>{value}</span>
