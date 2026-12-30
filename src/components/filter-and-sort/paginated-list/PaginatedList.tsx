@@ -21,7 +21,7 @@ export function PaginatedList({
           <button
             className={`
               mx-auto w-full max-w-button transform-gpu cursor-pointer
-              rounded-md bg-canvas py-5 text-center font-sans text-sm font-bold
+              rounded-md bg-canvas py-5 text-center font-sans text-xs font-bold
               tracking-wide uppercase shadow-all transition-transform
               hover:scale-105 hover:drop-shadow-lg
             `}

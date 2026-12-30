@@ -72,7 +72,7 @@ function WeekdayHeader({ value }: { value: string }): React.JSX.Element {
   return (
     <th
       className={`
-        bg-calendar px-2 py-3 text-center font-sans text-sm font-normal
+        bg-calendar px-2 py-3 text-center font-sans text-xs font-normal
         tracking-wide text-subtle uppercase shadow-all
       `}
     >

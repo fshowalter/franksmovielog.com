@@ -20,8 +20,8 @@ export function LabelText({
   return (
     <Component
       className={`
-        inline-block h-6 text-left font-sans text-base leading-none
-        font-semibold tracking-normal text-subtle
+        inline-block h-6 text-left font-sans text-sm leading-none font-semibold
+        tracking-normal text-subtle
       `}
       htmlFor={htmlFor}
     >

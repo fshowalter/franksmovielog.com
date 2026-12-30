@@ -41,8 +41,8 @@ function NameSortListItem({
         </div>
         <div
           className={`
-            mt-[6px] font-sans text-[13px] font-normal tracking-prose
-            text-nowrap text-subtle
+            mt-[6px] font-sans text-xs font-normal tracking-prose text-nowrap
+            text-subtle
           `}
         >
           {value.reviewCount} Reviews
@@ -64,7 +64,7 @@ function ReviewCountSortListItem({
           href={`/cast-and-crew/${value.slug}/`}
           name={value.name}
         />
-        <div className="font-sans text-sm/5 text-muted tabular-nums">
+        <div className="font-sans text-xs/5 text-muted tabular-nums">
           {value.reviewCount} Reviews
         </div>
         <ListItemCreditedAs

@@ -59,7 +59,7 @@ const posterImageProps = await getFixedWidthPosterImageProps(review.slug);
       <nav class={`transform-gpu pb-2 transition-transform`}>
         <a
           class={`
-            relative inline-block pb-1 font-sans text-[13px] tracking-wider
+            relative inline-block pb-1 font-sans text-xs tracking-wider
             text-accent uppercase transition-all
             after:absolute after:bottom-0 after:left-0 after:h-px after:w-full
             after:origin-center after:scale-x-0 after:bg-accent
@@ -91,7 +91,7 @@ const posterImageProps = await getFixedWidthPosterImageProps(review.slug);
       <Grade className="mb-6" height={24} value={reviewedTitle.grade} />
       <div
         class={`
-          mb-10 text-center font-sans text-sm tracking-wide text-subtle
+          mb-10 text-center font-sans text-xs tracking-wide text-subtle
           uppercase
           tablet:mb-12
         `}
@@ -128,7 +128,7 @@ const posterImageProps = await getFixedWidthPosterImageProps(review.slug);
       />
       <div
         class={`
-          relative mt-10 bg-default px-[1ch] font-sans text-xs tracking-wide
+          relative mt-10 bg-default px-[1ch] font-sans text-xxs tracking-wide
           text-subtle uppercase
           after:absolute after:top-1/2 after:left-[-11%] after:z-behind
           after:w-[122%] after:border-t after:border-(--fg-subtle)
@@ -151,13 +151,12 @@ const posterImageProps = await getFixedWidthPosterImageProps(review.slug);
             max-w-prose
             first-letter:leading-[.8] first-letter:text-default
             tablet:first-letter:pr-3
-            laptop:first-letter:text-[64px]
             dark:font-light
             [&>p:first-child]:first-letter:float-left
             [&>p:first-child]:first-letter:mt-[6px]
             [&>p:first-child]:first-letter:pr-2
             [&>p:first-child]:first-letter:font-sans
-            [&>p:first-child]:first-letter:text-[56px]
+            [&>p:first-child]:first-letter:text-[60px]
             [&>p:first-child]:first-letter:font-bold
           `}
           text={await linkReviewedTitles(review.html)}
@@ -217,8 +216,8 @@ const posterImageProps = await getFixedWidthPosterImageProps(review.slug);
         <a
           class={`
             mx-auto mt-8 hidden w-full max-w-button transform-gpu
-            place-content-center items-center rounded-md py-5 font-sans text-sm
-            tracking-wide uppercase shadow-all transition-all
+            place-content-center items-center rounded-md py-5 font-sans text-xs
+            font-bold tracking-wide uppercase shadow-all transition-all
             group-target/credits:flex
             hover:scale-105 hover:bg-footer hover:text-white
             hover:drop-shadow-lg

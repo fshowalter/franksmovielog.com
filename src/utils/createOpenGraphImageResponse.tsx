@@ -130,8 +130,8 @@ function OpenGraphImage({ title }: { title: string }): React.JSX.Element {
         <div
           style={{
             color: "#c29d52",
-            fontFamily: "Assistant",
-            fontSize: "18px",
+            fontFamily: "Inter",
+            fontSize: "16px",
             fontWeight: 700,
             marginBottom: "8px",
             textTransform: "uppercase",

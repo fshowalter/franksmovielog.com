@@ -201,8 +201,8 @@ function ReviewOpenGraphImage({
         <div
           style={{
             color: "#c29d52",
-            fontFamily: "Assistant",
-            fontSize: "18px",
+            fontFamily: "Inter",
+            fontSize: "16px",
             fontWeight: 700,
             marginBottom: "16px",
             textTransform: "uppercase",
